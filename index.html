@@ -36,8 +36,11 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 18
 .row:focus-visible,.seg:focus-visible,nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
 nav a{flex:none;text-decoration:none;padding:9px 12px;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
-main{max-width:900px;margin:0 auto}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}body{font-size:18px;line-height:1.65}table{font-size:16px}}
+@media(min-width:1200px){.layout{display:grid;grid-template-columns:15rem minmax(0,1fr)}nav{flex-direction:column;align-self:start;height:100vh;overflow-y:auto;padding:28px 12px;gap:2px;border-bottom:0;border-right:1px solid var(--line)}nav a{background:none;padding:9px 12px;font-size:15px}nav a.on{background:var(--soft);color:var(--em2)}}
+main{display:grid;grid-template-columns:minmax(0,1fr) min(42rem,100%) minmax(0,1fr)}
+main>*{grid-column:2}
+main>.scroll.wide,main>.fig:has(.panels){grid-column:1/-1;width:100%;max-width:60rem;justify-self:center}
 main h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800;margin:56px 0 16px;padding-top:12px;border-top:6px solid var(--em)}
 main>h2:first-child{margin-top:0}
 main h3{font-size:21px;line-height:1.25;margin:36px 0 10px;font-weight:800}
@@ -109,8 +112,10 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 <p class="rep"><strong>Repasos:</strong> antes de dormir, 10 min de tarjetas (§11). Al despertar, 15 min con la hoja de fórmulas y las tarjetas que fallaste.</p>
 </div>
 </header>
+<div class="layout">
 <nav aria-label="Secciones"><a href="#0-cómo-usar-este-plan-y-cronograma">Cronograma</a><a href="#03-técnicas-de-memoria-cómo-estudiar-para-que-se-quede">Memoria</a><a href="#1-antes-de-empezar">Antes de empezar</a><a href="#2-tema-1--estadística-descriptiva">Descriptiva</a><a href="#3-tema-2--probabilidad-clásica-y-distribuciones">Probabilidad</a><a href="#4-tema-3--inferencia-bayesiana-y-redes-bayesianas">Bayes</a><a href="#5-tema-4--inferencia-estadística">Inferencia</a><a href="#6-tema-5--lógica-difusa">Difusa</a><a href="#7-exámenes-reales-resueltos">Exámenes</a><a href="#8-erratas-del-material">Erratas</a><a href="#9-hoja-de-fórmulas-valores-críticos-y-lista-de-control">Fórmulas</a><a href="#10-fuentes-y-cobertura">Fuentes</a><a href="#11-tarjetas-de-repaso">Tarjetas</a></nav>
 <main class="band" id="doc"><p>Cargando el plan…</p></main>
+</div>
 <footer class="band">Plan de estudio de Razonamiento Aproximado. Los números se verificaron con cálculos exactos y coinciden con las tablas del Walpole.</footer>
 <script type="text/markdown" id="md">
 ## 0. Cómo usar este plan y cronograma
@@ -2128,8 +2133,12 @@ Coincide con el orden de prioridad del cronograma.
       const num = cells.filter(c => /^[-−\d.,;()\s%·/×…≈]+$/.test(c) || c === '').length;
       const nc = t.rows[0].cells.length, avg = cells.join('').length / Math.max(cells.length, 1);
       if (num < cells.length / 2 && (nc >= 4 || (nc === 3 && avg > 22))) t.classList.add('stack');
+      if (nc >= 5) w.classList.add('wide');
     }
     deck();
+    const links = new Map([...document.querySelectorAll('nav a')].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+    const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { for (const a of links.values()) a.classList.remove('on'); links.get(e.target.id)?.classList.add('on'); } }, { rootMargin: '0px 0px -75% 0px' });
+    for (const h of doc.querySelectorAll('h2, h3[id^="03-"]')) if (links.has(h.id)) spy.observe(h);
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } else {
     doc.innerHTML = '';
