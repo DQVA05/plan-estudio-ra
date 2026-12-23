@@ -200,7 +200,7 @@ h: Divide la fila que piden entre esa suma.
 o: El falso positivo es 1 − especificidad.
 t: Que salga bajo con un solo test no es un error: la enfermedad era muy rara.
 
-#B2 | 3 | 4.3 | Manto de Markov | 11 12 | | 16 y 20
+#B2 | 3 | 4.3 | Manto de Markov | 11 12 | red | 16 y 20
 v: «manto de Markov»; «¿cambia el manto si se incluye…?»; «¿dónde ubicar P5?»
 f: \text{manto}=\text{padres}+\text{hijos}+\text{otros padres de los hijos}
 h: Flechas que llegan al nodo: padres.
@@ -211,7 +211,7 @@ h: Variable nueva: ¿entra como padre, hijo u otro padre de un hijo? Si no, el m
 o: Los abuelos y los hermanos no entran.
 t: «Padres, hijos y parejas».
 
-#B3 | 3 | 4.4 | Conjunta y condicional en una red | 11 | | 16
+#B3 | 3 | 4.4 | Conjunta y condicional en una red | 11 | red | 16
 v: red con sus tablas; «calcule P(p1, p2)»; P(¬p3 | p1, p2)
 f: P(x_1,\dots,x_n)=\prod_i P\bigl(x_i\mid\text{padres}(x_i)\bigr)
 h: Conjunta: empieza por el nodo sin padres y multiplica siguiendo las flechas.
@@ -220,7 +220,7 @@ h: Si el nodo lleva ¬, usa 1 menos lo que dice la tabla.
 h: Si falta el nodo del medio, suma sus dos casos.
 o: Los nodos de más abajo que nadie nombra no se escriben: suman 1.
 
-#B4 | 3 | 4.5 | Preguntar por la causa sabiendo el efecto | 12 | | 18 y 21
+#B4 | 3 | 4.5 | Preguntar por la causa sabiendo el efecto | 12 | red | 18 y 21
 v: red con tablas; «si aprobó, ¿cuál es la probabilidad de que haya estudiado?»; hay una variable que nadie nombra
 f: P(Q\mid e)=\frac{P(Q,\,e)}{P(e)}
 h: Separa tres listas: lo que piden (Q), lo que se sabe (e) y lo que nadie nombra (oculto).
@@ -230,7 +230,7 @@ h: Divide las primeras entre el total.
 o: Calcula también el caso contrario. Si los dos no suman 1, falta una rama.
 t: Es Bayes con más ramas.
 
-#B5 | 3 | 4.6 | Qué independencia hay en la red | 12 | | 15
+#B5 | 3 | 4.6 | Qué independencia hay en la red | 12 | red | 15
 v: «¿qué tipo de independencia hay?»; «¿se mantiene si se conoce…?»; «separación direccional»
 f: P(d\mid c,a)=P(d\mid c) || cadena y causa común
 f: P(a\mid b)=P(a) || efecto común, sin conocer el hijo

@@ -7,7 +7,7 @@ Página para estudiar Razonamiento Aproximado: https://dqva05.github.io/plan-est
 | Detector | Pegas un enunciado, marca las palabras que lo delatan, dice qué tipo de problema es cada inciso y, si trae los números, lo resuelve paso a paso |
 | Chivos | 43, uno por tipo de problema: cómo reconocerlo, fórmula, qué escribir, el error típico y un truco. Se pueden imprimir |
 | Practicar | 27 ejercicios con pistas de una en una, «Adivina el tema» y un examen sorpresa con reloj |
-| Calculadora | 18 cálculos con los pasos escritos como en la prueba |
+| Calculadora | 19 cálculos con los pasos escritos como en la prueba |
 | Tarjetas | Las tarjetas de repaso de la sección 11 del plan |
 | Plan | El plan completo, con índice y soluciones que se tapan y destapan |
 
@@ -22,6 +22,7 @@ Funciona sin internet después de abrirla una vez. En el iPad: Compartir, «Agre
 - El lector (`js/lector.js`) saca los números del enunciado y los pone en la calculadora que toca. Siempre enseña lo que leyó y lo que supuso; si falta un dato, lo dice y no resuelve.
 - `js/conjunta.js` lee las tablas y las fórmulas de distribución conjunta y contesta cada inciso. Las densidades continuas (las de integrar) no las resuelve.
 - `js/difuso.js` es la calculadora del sistema difuso completo y también lee las variables, las etiquetas y las reglas del enunciado. Los trapecios casi siempre están en una figura, así que esos números los escribe la persona.
+- `js/red.js` es la calculadora de redes bayesianas (probabilidad, manto de Markov e independencia, con el dibujo de la red). También pasa la pregunta del enunciado a símbolos; las flechas y las tablas las escribe la persona, porque están en la figura.
 - Los colores y la letra están al principio de `css/estilo.css`.
 - `sw.js` guarda la página para usarla sin internet. Si agregas un archivo, ponlo en su lista.
 

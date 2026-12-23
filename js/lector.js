@@ -309,6 +309,9 @@ window.RA = window.RA || {};
   };
   A.F1 = c => RA.difuso.lee(c.todo, c.crudo); A.F2 = c => RA.difuso.inversa(c.todo, c.crudo); A.F3 = c => RA.difuso.frase(c.todo, c.crudo) || RA.difuso.lee(c.todo, c.crudo); A.F5 = A.F6 = c => RA.difuso.lee(c.todo, c.crudo, 1);
 
+  { const b1 = A.B1; A.B1 = c => { const r = /\d[.,\d]*\s?%|\b0[.,]\d|por ciento|de cada/.test(c.todo) ? b1(c) : null; return r || (/\bred\b/.test(plano(c.todo)) && !/dibuj/.test(c.own.t) ? RA.red.pide('B3', c.todo, c.crudo) : null); }; } // síntomas, pero con los números en la figura de la red
+  A.B2 = c => RA.red.pide('B2', c.todo, c.crudo); A.B3 = A.B4 = c => RA.red.pide('B3', c.todo, c.crudo); A.B5 = c => RA.red.pide('B5', c.todo, c.crudo); // y las redes, en js/red.js
+
   /* ---------- Preguntas que se contestan con palabras ---------- */
   // Salen en casi todas las pruebas y se responden con lo ya resuelto: c.hechos son las pruebas de hipótesis de los
   // incisos anteriores y c.ult es lo último que se calculó. Devuelve { sol, leido, palabra } o null.
@@ -431,7 +434,7 @@ window.RA = window.RA || {};
       try { q = dicho(id, c); } catch (e) { q = null; if (RA.alFallar) RA.alFallar(e); }
       if (q) { sal.sol = q.sol; sal.leido = q.leido; sal.palabra = 1; return sal; }
       if (!A[id] || /^\s*¿?que prueba/.test(own.t)) return sal;
-      if (!/^(?:E3|P11|F\d)$/.test(id) && TEORIA.test(own.t) && !PIDE.test(own.t)) return sal;
+      if (!/^(?:E3|P11|F\d|B[2-5])$/.test(id) && TEORIA.test(own.t) && !PIDE.test(own.t)) return sal;
       try { q = ph && ph.id === id && own.nv.length && /cambi\w* (?:su |la |tu )?(?:decision|conclusion|respuesta)/.test(own.t) ? { calc: ph.calc, v: { ...ph.v, al: own.nv[0].a } } : A[id](c); } catch (e) { q = null; if (RA.alFallar) RA.alFallar(e); } if (!q) return sal; // un texto raro nunca rompe la página
       if (q.nota) { sal.nota = q.nota; return sal; } if (q.falta) { // lo que sí se leyó va a la calculadora, con huecos en lo que falta
         sal.falta = q.falta; sal.calc = q.calc || (RA.CHIVOS && RA.CHIVOS[id] || {}).calc; sal.v = {}; for (const k in q.v || {}) sal.v[k] = typeof q.v[k] === 'number' && !isNaN(q.v[k]) ? N(q.v[k], 8) : q.v[k] || '';

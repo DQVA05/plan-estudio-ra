@@ -18,7 +18,7 @@ window.RA = window.RA || {};
     vari: ['varianzas?\\b', 'desviacion (?:de )?\\d+', 'desviacion(?:es)? (?:estandar|tipica)', 'variabilidad', '\\u03c3', 'sigma\\b', 'variable es estable'],
     phvar: ['(?:desviacion (?:estandar|tipica)|varianza|variabilidad|sigma|\\u03c3)[^.;?]{0,75}?(?:inferior|superior|menor|mayor|a lo sumo|al menos|exced\\w+|supera|no pasa|ha cambiado)', 'estable'],
     phmed: ['(?:medi[ao](?! hora| docena)|promedio|dura|duran)\\b[^.;?]{0,80}?(?:es mayor|es menor|mayor que|menor que|al menos|a lo sumo|inferior|superior|ha cambiado|menos de lo)', '(?:reduce|aumenta|disminuye|baja|sube) [^.?]{0,25}(?:medi[ao]|promedio)'],
-    ph: ['se puede (?:aceptar|afirmar|considerar|decir|concluir|suponer)', 'puede (?:considerar|afirmar)', '(?:afirma|asegura|sostiene|supone)\\b', 'hay evidencia', 'pruebe (?:que|la|si)', 'existen? diferencias?', 'que decision tomaria', 'cambia\\w* (?:su |la )?decision', 'verifique', 'hipotesis', '(?:un |con )?(?:alfa|\\u03b1|\\\\alpha) ?= ?0', 'nivel de signific\\w+', 'signific\\w+ de 0', '!responda nuevamente', '!se rechaza', '\\bhay (?:una )?diferencia', 'puede (?:sostener|asegurar)', 'se puede asegurar', '\\d ?% de signific\\w+', '¿ ?mejoro'],
+    ph: ['se puede (?:aceptar|afirmar|considerar|decir|concluir|suponer)', 'puede (?:considerar|afirmar)', '(?:afirma|asegura|sostiene|supone)\\b', 'hay evidencia', '\\bpruebe (?:que|la|si)', 'existen? diferencias?', 'que decision tomaria', 'cambia\\w* (?:su |la )?decision', 'verifique', 'hipotesis', '(?:un |con )?(?:alfa|\\u03b1|\\\\alpha) ?= ?0', 'nivel de signific\\w+', 'signific\\w+ de 0', '!responda nuevamente', '!se rechaza', '\\bhay (?:una )?diferencia', 'puede (?:sostener|asegurar)', 'se puede asegurar', '\\d ?% de signific\\w+', '¿ ?mejoro'],
     pval: ['p[- ]?valor(?:es)?\\b', 'p[- ]?values?\\b', 'valores de p-?\\s?value', 'pvalues?\\b', 'p-?valor(?:es)?\\b'],
     lista: ['siguientes valores de p-?\\s?val\\w+'],
     corr: ['correlacion', 'informacion mutua'],
@@ -44,7 +44,7 @@ window.RA = window.RA || {};
     malas: ['encuentre (?:el |los )?error(?:es)?', '(?:el |los )?error(?:es)? (?:que hay )?en (?:cada|las|estas?)', 'por que es un error', 'donde esta el error', 'incorrect[oa]s?\\b', 'aseveraci\\w+'],
     regla: ['al menos un[oa] de los dos', 'ningun[oa] de los dos', '\\bpero no\\b', 'mutuamente excluyentes', 'no ocurr\\w+ ningun[oa]', 'p ?\\( ?[a-c] ?(?:\\u222a|\\u2229|\\\\cup|\\\\cap|[uv]|o|y) ?[a-c] ?\\)', 'son (?:sucesos |eventos )?independientes', 'independientes los dos', 'no tenga ninguno', 'tambien los? tenga', '(?:tenga|tener) problemas'],
     dem: ['demuestre que p', 'demuestre (?:que )?la formula', 'demostrar', 'demuestre que'],
-    red: ['consideremos las variables', 'red(?:es)? bayesianas?', '\\ben la red\\b(?! (?:es|son|fue|era|de datos|social|local|wifi|del?|se)\\b)', '\\bla red\\b(?! (?:es|son|fue|era|inform\\w*|de datos|social|local|wifi|se)\\b)', 'grafo', '\\bnodos?\\b', 'la figura:? ?red'],
+    red: ['consideremos las variables', '\\bdada la (?:siguiente )?red\\b', '\\bred (?:de la (?:figura|imagen)|mostrada|siguiente)', 'red(?:es)? bayesianas?', '\\ben la red\\b(?! (?:es|son|fue|era|de datos|social|local|wifi|del?|se)\\b)', '\\bla red\\b(?! (?:es|son|fue|era|inform\\w*|de datos|social|local|wifi|se)\\b)', 'grafo', '\\bnodos?\\b', 'la figura:? ?red'],
     manto: ['manto(?: de markov)?', 'se incluya en el manto', 'donde ubicar(?:la)? '],
     indep: ['tipos? de independencia', 'independencia condicional', 'separacion direccional', '(?:se )?mantiene cuando', 'independientes si se conoce'],
     prred: ['p ?\\( ?[a-z\\u00ac~\\\\]\\w{0,4}\\d? ?(?:= ?[\\u00ac~]?[a-z]\\d?)? ?(?:,|\\/|\\||\\\\mid)', 'p ?\\( ?(?:\\u00ac|~|\\\\neg)'],
@@ -84,7 +84,7 @@ window.RA = window.RA || {};
     if (dif) { pon('F1', 3 * a('soporte') + 3 * a('grado') + c('grado') + 1); pon('F3', 8 * (a('logica') ? 1 : 0)); pon('F5', 3 * a('si') + 5 * c('si')); pon('F6', 9 * (a('single') ? 1 : 0)); if (a('disen')) pon('F4', 10); }
     if (a('disen') && !dif) pon('F4', 7); if (a('despx') && (dif || a('logica'))) pon('F2', 9); if (a('single')) pon('F6', 7); if (a('logica') && !dif) pon('F3', 5);
     // redes
-    pon('B2', 10 * a('manto')); pon('B5', 9 * a('indep'));
+    pon('B2', 10 * a('manto')); pon('B5', 9 * a('indep')); if (red && !dif && !conj && /\bindepend/.test(t)) pon('B5', 8);
     if (red && !dif) { pon('B3', 3 + 4 * (a('prred') ? 1 : 0)); pon('B4', 3 + 3 * (a('causa') ? 1 : 0)); if (a('prred')) pon('B4', 4); }
     if (h('sint') && red) pon('B1', 6); if (h('sint')) { pon('B1', 4 * a('sint') + 3 * c('sint') + 2 * a('causa')); }
     // conjunta

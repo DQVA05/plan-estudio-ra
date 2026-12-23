@@ -97,10 +97,10 @@
   const NADA = '<div class="nada"><p><b>No encontré palabras que lo delaten.</b> Copia el enunciado con la pregunta completa, porque la pista casi siempre está en lo que piden.</p><p>También puedes tocar abajo las palabras que ves o buscar en <a href="#chivos">los chivos</a>.</p></div>';
   // lo que leyó, a la vista, y la solución cuando se pide. «primera» lleva el aviso de comparar con el enunciado
   const junta = (L, y) => L.length > 1 ? L.slice(0, -1).join(', ') + ` ${y} ` + L[L.length - 1] : L.join('');
-  const resuelve = (l, primera) => {
+  const resuelve = (l, primera, enun) => {
     if (!l || !(l.sol || l.falta.length || l.nota)) return null;
     const c = RA.CHIVOS[l.id], e = crea(`<div class="resu c${c.t}"></div>`), calc = l.calc || c.calc, dato = ([a, b]) => `<span class="dato"><i>${g(a)}</i>${b === '' ? '' : ' ' + g(String(b))}</span>`;
-    const alaCalc = (b, huecos) => b.addEventListener('click', () => { RA.ponCalc(calc, l.v || {}, huecos); location.hash = 'calc-' + calc; });
+    const alaCalc = (b, huecos) => b.addEventListener('click', () => { RA.ponCalc(calc, l.v || {}, huecos, enun); location.hash = 'calc-' + calc; });
     if (l.leido.length) e.append(crea(`<p class="leyo"><b>${l.palabra ? 'Parto de' : primera && l.sol ? 'Esto leí. Compáralo con tu enunciado:' : 'Leí'}</b>${l.leido.map(dato).join('')}</p>`));
     if (!l.sol) {
       e.append(crea(`<p>${l.nota ? g(l.nota) : `Para resolverlo falta${l.falta.length > 1 || /^l[oa]s /.test(l.falta[0]) ? 'n' : ''} ${g(junta(l.falta, 'y'))}.`}</p>`));
@@ -129,7 +129,7 @@
       const otros = x.r.slice(1).filter(o => o[1] >= Math.min(4, x.r[0][1]) && o[1] >= x.r[0][1] * .55).slice(0, 2);
       const l = lec[i] || {}, del = x.sigue ? l.palabra ? '' : l.sol ? 'Es lo mismo del inciso anterior, con otro dato.' : 'Sigue con lo del inciso anterior.' : x.pal.length ? 'Lo delata: ' + x.pal.slice(0, 5).map(p => `<mark style="--m:var(--t${RA.CHIVOS[id].t})">${esc(p.trim())}</mark>`).join(' ') : '';
       if (del || otros.length) d.append(crea(`<p class="delata">${del}${otros.length ? ` <span class="otros">Mira también: ${otros.map(o => `<a href="#chivo-${o[0]}">${o[0]} ${esc(RA.CHIVOS[o[0]].n)}</a>`).join('')}</span>` : ''}</p>`));
-      const z = resuelve(lec[i], primera); if (z) { d.append(z); if (l.sol && !l.palabra) primera = false; }
+      const z = resuelve(lec[i], primera, enun); if (z) { d.append(z); if (l.sol && !l.palabra) primera = false; }
       s.append(d);
     });
   };
