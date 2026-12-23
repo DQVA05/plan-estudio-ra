@@ -9,9 +9,10 @@ RA.TEMAS = {
   3: { n: 'Redes bayesianas', plan: '4-tema-3--inferencia-bayesiana-y-redes-bayesianas' },
   4: { n: 'Estimación y pruebas', plan: '5-tema-4--inferencia-estadística' },
   5: { n: 'Difusa', plan: '6-tema-5--lógica-difusa' },
+  7: { n: 'Cuentas a mano', plan: '94-cuentas-sin-calculadora' },
 };
 RA.CHIVOS_TXT = String.raw`
-#D1 | 1 | 2.2 | Completar una tabla de frecuencias | | datos | 64
+#D1 | 1 | 2.2 | Completar una tabla de frecuencias | | datos | 82
 v: tabla con huecos; «complete la tabla»; f, F, fr y Fr; moda y mediana de una tabla
 f: N=\frac{f}{f_r} || con una fila que tenga las dos
 f: F_i=F_{i-1}+f_i\qquad f_r=\frac{f}{N}
@@ -63,7 +64,7 @@ h: Escala de un número: si el cero significa «nada», razón. Si el cero es ar
 o: Una variable nominal no tiene mediana: sus valores no se pueden ordenar.
 t: NOIR: Nominal, Ordinal, Intervalo, Razón. Cada una añade algo a la anterior.
 
-#P1 | 2 | 3.1 | Encontrar el error en afirmaciones de probabilidad | 2 | | 63
+#P1 | 2 | 3.1 | Encontrar el error en afirmaciones de probabilidad | 2 | | 81
 v: «encuentre el error»; «explique por qué es incorrecta»; varias probabilidades que alguien afirma
 f: \sum P=1\qquad P(A)+P(A^c)=1
 f: P(A\cap B)\le\min\{P(A),\,P(B)\}
@@ -74,7 +75,7 @@ h: ¿Las dos cosas pueden pasar a la vez? Si no, la probabilidad de «A y B» es
 h: ¿«A y B» sale más grande que A sola? Imposible.
 o: No basta con decir que está mal: di qué regla rompe y cuánto debería dar.
 
-#P2 | 2 | 3.2 | Uniones, intersecciones e independencia | 1 | | 62
+#P2 | 2 | 3.2 | Uniones, intersecciones e independencia | 1 | | 80
 v: «al menos uno de los dos»; «¿son independientes?»; «A pero no B»; «ninguno de los dos»
 f: P(A\cup B)=P(A)+P(B)-P(A\cap B)
 f: P(A\cap B)=P(A)\,P(B) || solo si son independientes
@@ -95,7 +96,7 @@ h: Sustituye las letras que te dieron.
 h: Despeja lo que piden y termina con la misma expresión del enunciado.
 o: Escribe por qué puedes multiplicar. Esa frase es la que da los puntos.
 
-#P4 | 2 | 3.4 | Sacar varios sin devolver | 3 | extracciones | 63
+#P4 | 2 | 3.4 | Sacar varios sin devolver | 3 | extracciones | 81
 v: «sucesivamente»; «sin reemplazo»; «se escogen 3 a la vez»; un lote con defectuosos
 f: P(X=x)=\frac{\binom{m}{x}\binom{N-m}{n-x}}{\binom{N}{n}}
 f: \binom{n}{k}=\frac{n!}{k!\,(n-k)!}
@@ -107,7 +108,7 @@ h: «Al menos uno» es 1 menos la probabilidad de ninguno.
 o: Si el total baja en cada extracción, no es binomial.
 t: Hipergeométrica: «se hurta y no se devuelve».
 
-#P5 | 2 | 3.5 | Probabilidad total y Bayes | 4 | bayes | 62
+#P5 | 2 | 3.5 | Probabilidad total y Bayes | 4 | bayes | 80
 v: varios orígenes con su porcentaje; un porcentaje de fallo en cada uno; «si se sabe que falló»; «¿cuál es la probabilidad de que viniera de…?»
 f: P(A)=\sum_i P(B_i)\,P(A\mid B_i) || total: «¿cuál es la probabilidad de que falle?»
 f: P(B_r\mid A)=\frac{P(B_r)\,P(A\mid B_r)}{P(A)} || Bayes: «si falló, ¿de cuál era?»
@@ -128,7 +129,7 @@ h: Media: multiplica cada x por su probabilidad y suma.
 h: Varianza: haz lo mismo con x² y resta la media al cuadrado.
 o: Las pérdidas llevan signo menos.
 
-#P7 | 2 | 3.7 | Binomial y «al menos uno» | 5 | distribuciones | 63
+#P7 | 2 | 3.7 | Binomial y «al menos uno» | 5 | distribuciones | 81
 v: «de los próximos 8»; «exactamente 3»; «al menos uno»; se repite n veces con la misma probabilidad
 f: P(X=x)=\binom{n}{x}p^{x}q^{\,n-x}
 f: P(X\ge1)=1-q^{\,n} || «al menos uno»
@@ -141,7 +142,7 @@ h: Usa la fórmula, o la Tabla A.1 si tu p está en ella.
 o: Si preguntan por los que NO cumplen, cambia p por 1 − p.
 t: «Al menos» es uno menos todo lo de antes.
 
-#P8 | 2 | 3.8 | Poisson: cuántos llegan en un intervalo | 6 | distribuciones | 61
+#P8 | 2 | 3.8 | Poisson: cuántos llegan en un intervalo | 6 | distribuciones | 79
 v: «en promedio 6 por hora»; «46 al día»; «¿cuál es la probabilidad de que lleguen…?»
 f: P(X=x)=\frac{e^{-\mu}\,\mu^{x}}{x!}\qquad \mu=\lambda t
 f: E(X)=\operatorname{Var}(X)=\mu
@@ -152,7 +153,7 @@ h: Si μ es grande y no está en la tabla, usa la normal con media μ y desviaci
 o: El fallo más común es no cambiar μ al intervalo. En 20 minutos con 6 por hora, μ es 2.
 t: «λ se estira con el tiempo».
 
-#P9 | 2 | 3.9 | Exponencial: cuánto tarda o cuánto dura | 6 | distribuciones | 64
+#P9 | 2 | 3.9 | Exponencial: cuánto tarda o cuánto dura | 6 | distribuciones | 82
 v: «tiempo de vida»; «tiempo hasta que llegue»; «ya lleva 5 años funcionando»; una media de tiempo
 f: P(T>t)=e^{-t/\beta}\qquad P(T\le t)=1-e^{-t/\beta}
 f: P(T>s+t\mid T>s)=P(T>t) || sin memoria
@@ -164,7 +165,7 @@ h: Si «ya lleva» un tiempo, no lo cuentes: empieza de cero.
 o: No sumes lo que ya pasó. Lo vivido no cuenta.
 t: «El marcapasos no sabe cuántos años lleva».
 
-#P10 | 2 | 3.10 | Normal: pasar a z y leer la tabla | 7 | distribuciones | 64
+#P10 | 2 | 3.10 | Normal: pasar a z y leer la tabla | 7 | distribuciones | 82
 v: «se distribuye normalmente»; media y desviación; «más de», «entre»; «¿por debajo de qué valor está el 90 %?»
 f: z=\frac{x-\mu}{\sigma}
 f: x=\mu+z\,\sigma || al revés: te dan el área y piden el valor
@@ -176,7 +177,7 @@ h: Si preguntan «¿cuántos de 500?», multiplica 500 por la probabilidad.
 o: Dibuja la campana y raya lo que piden. Así no confundes la cola.
 t: «La normal mira a la izquierda».
 
-#P11 | 2 | 3.12 | Distribución conjunta de dos variables | 8 9 10 | conjunta | 8 a 13
+#P11 | 2 | 3.12 | Distribución conjunta de dos variables | 8 9 10 | conjunta | 23 a 28
 v: f(x, y); una tabla con x e y; «marginales»; «¿son independientes X e Y?»; «covarianza»
 f: g(x)=\sum_y f(x,y)\qquad h(y)=\sum_x f(x,y)
 f: f(y\mid x)=\frac{f(x,y)}{g(x)}
@@ -189,7 +190,7 @@ h: Covarianza: E(XY) menos el producto de las medias.
 o: Para decir que sí son independientes hay que comprobar todas las casillas.
 t: En las continuas es igual, pero integras donde antes sumabas. Dibuja la región.
 
-#B1 | 3 | 4.2 | Bayes con varios síntomas o pruebas | 13 | bayes | 22
+#B1 | 3 | 4.2 | Bayes con varios síntomas o pruebas | 13 | bayes | 37
 v: «sensibilidad» y «especificidad»; «el test da positivo»; dos síntomas o dos detectores; «independientes dado el diagnóstico»
 f: P(d\mid h_1,h_2)=\alpha\,P(d)\,P(h_1\mid d)\,P(h_2\mid d)
 d: α es 1 entre la suma de todas las filas. Sensibilidad: P(+ | enfermo). Especificidad: P(− | sano).
@@ -200,7 +201,7 @@ h: Divide la fila que piden entre esa suma.
 o: El falso positivo es 1 − especificidad.
 t: Que salga bajo con un solo test no es un error: la enfermedad era muy rara.
 
-#B2 | 3 | 4.3 | Manto de Markov | 11 12 | red | 16 y 20
+#B2 | 3 | 4.3 | Manto de Markov | 11 12 | red | 31 y 35
 v: «manto de Markov»; «¿cambia el manto si se incluye…?»; «¿dónde ubicar P5?»
 f: \text{manto}=\text{padres}+\text{hijos}+\text{otros padres de los hijos}
 h: Flechas que llegan al nodo: padres.
@@ -211,7 +212,7 @@ h: Variable nueva: ¿entra como padre, hijo u otro padre de un hijo? Si no, el m
 o: Los abuelos y los hermanos no entran.
 t: «Padres, hijos y parejas».
 
-#B3 | 3 | 4.4 | Conjunta y condicional en una red | 11 | red | 16
+#B3 | 3 | 4.4 | Conjunta y condicional en una red | 11 | red | 31
 v: red con sus tablas; «calcule P(p1, p2)»; P(¬p3 | p1, p2)
 f: P(x_1,\dots,x_n)=\prod_i P\bigl(x_i\mid\text{padres}(x_i)\bigr)
 h: Conjunta: empieza por el nodo sin padres y multiplica siguiendo las flechas.
@@ -220,7 +221,7 @@ h: Si el nodo lleva ¬, usa 1 menos lo que dice la tabla.
 h: Si falta el nodo del medio, suma sus dos casos.
 o: Los nodos de más abajo que nadie nombra no se escriben: suman 1.
 
-#B4 | 3 | 4.5 | Preguntar por la causa sabiendo el efecto | 12 | red | 18 y 21
+#B4 | 3 | 4.5 | Preguntar por la causa sabiendo el efecto | 12 | red | 33 y 36
 v: red con tablas; «si aprobó, ¿cuál es la probabilidad de que haya estudiado?»; hay una variable que nadie nombra
 f: P(Q\mid e)=\frac{P(Q,\,e)}{P(e)}
 h: Separa tres listas: lo que piden (Q), lo que se sabe (e) y lo que nadie nombra (oculto).
@@ -230,7 +231,7 @@ h: Divide las primeras entre el total.
 o: Calcula también el caso contrario. Si los dos no suman 1, falta una rama.
 t: Es Bayes con más ramas.
 
-#B5 | 3 | 4.6 | Qué independencia hay en la red | 12 | red | 15
+#B5 | 3 | 4.6 | Qué independencia hay en la red | 12 | red | 30
 v: «¿qué tipo de independencia hay?»; «¿se mantiene si se conoce…?»; «separación direccional»
 f: P(d\mid c,a)=P(d\mid c) || cadena y causa común
 f: P(a\mid b)=P(a) || efecto común, sin conocer el hijo
@@ -240,7 +241,7 @@ h: Dos flechas que llegan al mismo nodo: son independientes hasta que conoces es
 o: El efecto común funciona al revés que los otros dos.
 t: «Los padres solo se conocen por el hijo».
 
-#E1 | 4 | 5.1 | Si la media o la mediana sirven para estimar | 14 | datos | 25 y 30
+#E1 | 4 | 5.1 | Si la media o la mediana sirven para estimar | 14 30 | datos | 40 y 45
 v: «¿es posible utilizar la media de la muestra?»; «¿se puede usar la mediana?»; «justifique»
 f: E(\bar x)=\mu\qquad \operatorname{Var}(\bar x)=\frac{\sigma^2}{n}
 h: Responde que sí y di por qué.
@@ -249,7 +250,7 @@ h: Mediana: en una población normal también apunta a μ, porque es simétrica.
 h: Da el valor calculado con los datos.
 o: Si la población no es simétrica, la mediana no apunta a la media.
 
-#E2 | 4 | 5.2 | Intervalo de confianza para la media | 14 15 | icmedia | 25 y 31
+#E2 | 4 | 5.2 | Intervalo de confianza para la media | 14 15 28 | icmedia | 40 y 47
 v: «intervalo de confianza»; «para la media»; «tiempo medio»; «con el 95 %»
 f: \bar x\pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n} || σ conocida, o n ≥ 30 usando s
 f: \bar x\pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt n} || normal, n < 30 y solo tienes s
@@ -262,7 +263,7 @@ h: Cierra con palabras: «con 95 % de confianza, la media está entre … y …�
 o: «Nivel de significación del 5 %» quiere decir α = 0,05, o sea 95 % de confianza.
 t: ¿Normal? ¿σ conocida? ¿n ≥ 30?
 
-#E3 | 4 | 5.3 | Qué pasa con la amplitud del intervalo | 14 17 | icmedia | 27
+#E3 | 4 | 5.3 | Qué pasa con la amplitud del intervalo | 14 17 30 | icmedia | 7 y 42
 v: «¿qué sucede con la amplitud?»; «¿y con la precisión?»; cambia α, la confianza o n
 f: \text{amplitud}=2\,z_{\alpha/2}\,\frac{\sigma}{\sqrt n}
 h: Más confianza (α más pequeño): amplitud más grande y menos precisión.
@@ -271,7 +272,7 @@ h: Calcula las dos amplitudes y ponlas juntas.
 o: Para hacerlo más estrecho sin perder confianza hay que aumentar n.
 t: «Para estar más seguro, lanza una red más grande».
 
-#E4 | 4 | 5.4 | Intervalo de confianza para una proporción | 16 | icproporcion | 28
+#E4 | 4 | 5.4 | Intervalo de confianza para una proporción | 16 30 29 | icproporcion | 4 y 44
 v: «340 de 500»; «para la proporción real»; «¿cuál es el error máximo?»
 f: \hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}
 d: p̂ = x/n: los que cumplen entre todos. q̂ = 1 − p̂.
@@ -279,9 +280,10 @@ h: Calcula p̂ y q̂.
 h: Busca z para α/2.
 h: El error máximo es lo que va después del ±.
 h: Réstalo y súmalo a p̂.
-o: En proporciones siempre es z, nunca t. Comprueba que np̂ y nq̂ sean al menos 5.
+o: En proporciones siempre es z, nunca t. Comprueba que np̂ y nq̂ sean al menos 5. Y no olvides la raíz.
+t: Con 98 % es 2,33; 1,96 es solo para 95 %.
 
-#E5 | 4 | 5.5 | Tamaño de muestra | 15 16 | tamano | 28 y 31
+#E5 | 4 | 5.5 | Tamaño de muestra | 15 16 30 | tamano | 6 y 44
 v: «¿qué tamaño de muestra se requiere?»; «¿cuántas mediciones harían falta?»; «para que el error no pase de…»
 f: n=\left(\frac{z_{\alpha/2}\,\sigma}{e}\right)^2 || para una media
 f: n=\frac{z_{\alpha/2}^2\,\hat p\,\hat q}{e^2} || para una proporción
@@ -292,7 +294,7 @@ h: Redondea siempre hacia arriba.
 o: Si no hay datos previos de la proporción, usa p̂ = 0,5.
 t: «No se encuesta a media persona».
 
-#E6 | 4 | 5.6 | Intervalo de confianza para la varianza | 17 | icvarianza | 30
+#E6 | 4 | 5.6 | Intervalo de confianza para la varianza | 17 | icvarianza | 45
 v: «intervalo para la varianza»; «para la desviación estándar»; «para la variabilidad»
 f: \frac{(n-1)s^2}{\chi^2_{\alpha/2}}<\sigma^2<\frac{(n-1)s^2}{\chi^2_{1-\alpha/2}}
 d: Los dos χ² salen de la Tabla A.5, fila n − 1: columnas α/2 (el grande) y 1 − α/2 (el pequeño).
@@ -303,7 +305,7 @@ h: Para la desviación, saca la raíz a los dos.
 o: Si te dan s, elévala al cuadrado antes de empezar.
 t: «Cruzado»: el χ² grande da el límite pequeño.
 
-#E7 | 4 | 5.7 | Intervalo para comparar dos poblaciones | | dosmedias | 33
+#E7 | 4 | 5.7 | Intervalo para comparar dos poblaciones | | dosmedias | 48
 v: «intervalo para la diferencia de medias»; «razón de varianzas»; dos marcas con media y desviación
 f: (\bar x_1-\bar x_2)\pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}} || σ conocidas o muestras grandes
 f: (\bar x_1-\bar x_2)\pm t_{\alpha/2}\;s_p\sqrt{\frac1{n_1}+\frac1{n_2}} || pequeñas y con varianzas iguales
@@ -314,7 +316,7 @@ h: Réstalo y súmalo.
 h: Si el 0 queda dentro del intervalo, no se ve diferencia entre las dos.
 o: Escribe primero el límite más pequeño. Con números negativos es fácil ponerlos al revés.
 
-#E8 | 4 | 5.8 | Predecir un caso nuevo o abarcar a casi todos | | | 34
+#E8 | 4 | 5.8 | Predecir un caso nuevo o abarcar a casi todos | | | 50
 v: «una nueva observación»; «un objeto cualquiera»; «que contenga al 95 % de los individuos»
 f: \bar x\pm t_{\alpha/2,\,n-1}\;s\sqrt{1+\frac1n} || predicción: un caso nuevo
 f: \bar x\pm k\,s || tolerancia: un porcentaje de todos (k de la Tabla A.7)
@@ -323,7 +325,7 @@ h: ¿De un caso nuevo? Predicción.
 h: ¿De un porcentaje de los individuos? Tolerancia.
 o: El de predicción siempre sale más ancho que el de confianza.
 
-#H1 | 4 | 5.10 | Prueba para una proporción | 18 23 | phproporcion | 38 y 45
+#H1 | 4 | 5.10 | Prueba para una proporción | 18 23 | phproporcion | 54 y 61
 v: «afirma que más del 60 %»; «21 de 38 eran hombres»; una afirmación sobre un porcentaje
 f: z=\frac{\hat p-p_0}{\sqrt{p_0\,q_0/n}}
 f: z=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p\,\hat q\left(\frac1{n_1}+\frac1{n_2}\right)}} || dos proporciones, con p̂ de las dos juntas
@@ -334,7 +336,7 @@ h: Decide y cierra con palabras del problema.
 o: En la raíz va p₀, no p̂.
 t: «Más de la mitad» quiere decir p₀ = 0,5.
 
-#H2 | 4 | 5.11 | Prueba para la media | 19 | phmedia | 40
+#H2 | 4 | 5.11 | Prueba para la media | 19 | phmedia | 56
 v: «¿se puede afirmar que la media es mayor que…?»; «al menos 5 años»; Shapiro-Wilk; media, desviación y n
 f: z=\frac{\bar x-\mu_0}{s/\sqrt n} || σ conocida, o n ≥ 30
 f: t=\frac{\bar x-\mu_0}{s/\sqrt n} || normal y n < 30, con n − 1 gl
@@ -346,47 +348,49 @@ h: Cierra con palabras: «hay evidencia de que…» o «no hay evidencia suficie
 o: 4 años y 6 meses son 4,5, no 4,6. Y nunca escribas «se acepta H₀».
 t: «H₀ siempre lleva el igual».
 
-#H3 | 4 | 5.12 | Prueba para la varianza o la desviación | 20 | phvarianza | 41 y 43
-v: «si la desviación es inferior a…»; «es estable si…»; «la variabilidad excede…»
+#H3 | 4 | 5.12 | Prueba para la varianza o la desviación | 20 31 | phvarianza | 9 y 57
+v: «si la desviación es inferior a…»; «es estable si…»; «la variabilidad excede…»; «una variabilidad aproximada de…»
 f: \chi^2=\frac{(n-1)\,s^2}{\sigma_0^2}
-d: Tabla A.5, fila n − 1. Cola derecha: columna α. Cola izquierda: columna 1 − α.
-h: Pon H₀: σ = σ₀, y en H₁ «menor» o «mayor» según el texto.
+d: Tabla A.5, fila n − 1. Cola derecha: columna α. Cola izquierda: columna 1 − α. Dos colas: 1 − α/2 y α/2.
+h: Pon H₀: σ = σ₀, y en H₁ «menor» o «mayor» según el texto. «Una variabilidad aproximada de 0,7» es el igual: H₁ lleva ≠.
 h: Calcula χ² con los cuadrados.
-h: Cola derecha: rechazas si χ² es mayor que el de la tabla. Cola izquierda: si es menor.
+h: Cola derecha: rechazas si χ² es mayor que el de la tabla. Cola izquierda: si es menor. Dos colas: si queda fuera de los dos críticos.
 h: Cierra con palabras.
 o: Van s² y σ₀². Si te dan desviaciones, eleva las dos al cuadrado.
 
-#H4 | 4 | 5.13 | Tipo de error y potencia | 18 20 | | 36
+#H4 | 4 | 5.13 | Tipo de error y potencia | 18 20 31 32 | | 53
 v: «¿qué tipo de error puede estar cometiendo?»; «una prueba con mayor potencia»; β
 f: \text{potencia}=1-\beta
 h: ¿Rechazaste H₀? Solo puede ser error tipo I: rechazar algo que era verdad.
 h: ¿No la rechazaste? Tipo II: no ver una diferencia que sí existe.
 h: Dilo con las palabras del problema, no solo con el nombre.
+h: «Probabilidad de aceptar H₀ siendo falsa» es β: la potencia es 1 − β.
 h: Entre dos pruebas, escoge la de más potencia: detecta mejor lo que existe.
 o: α es la probabilidad del tipo I. β es la del tipo II.
 t: Un juicio: tipo I condena a un inocente; tipo II deja libre a un culpable.
 
-#H5 | 4 | 5.14 | Comparar dos medias | 21 22 | dosmedias | 44
+#H5 | 4 | 5.14 | Comparar dos medias | 21 22 32 | dosmedias | 10 y 60
 v: «¿existen diferencias entre los tiempos medios?»; dos grupos con media y desviación; «antes y después»
 f: F=\frac{s_1^2}{s_2^2} || primero: ¿varianzas iguales?
 f: t=\frac{\bar x_1-\bar x_2}{s_p\sqrt{\frac1{n_1}+\frac1{n_2}}}\qquad s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2} || iguales
 f: t=\frac{\bar d}{s_d/\sqrt n} || los mismos medidos dos veces
 h: ¿Los mismos sujetos dos veces? Son pareadas: trabaja con las diferencias.
-h: Si son grupos distintos y pequeños, empieza por la F.
+h: Si son grupos distintos y pequeños, empieza por la F. Si te dan un intervalo para la razón de varianzas y contiene al 1, son iguales.
 h: Varianzas iguales: t combinada con n₁ + n₂ − 2 gl. Distintas: Welch.
 h: Las dos muestras de 30 o más: z con s₁ y s₂.
 o: «Existen diferencias» no dice cuál es mayor: son dos colas, con α/2 en cada una.
 
-#PV | 4 | 5.15 | Usar una lista de p-valores | 23 | phproporcion | 45
+#PV | 4 | 5.15 | Usar una lista de p-valores | 23 32 | phproporcion | 13 y 61
 v: «utilice los siguientes valores de pvalue»; «¿es significativa la correlación?»; «información mutua»
 f: p<\alpha\;\Rightarrow\;\text{se rechaza }H_0
-h: Mira qué prueba pide cada pregunta.
-h: Toma su p-valor de la lista: van en el orden de las preguntas.
-h: Compáralo con α y decide.
-o: El p-valor dice si hay correlación. Que sea «fuerte» lo dice r, cerca de 1 o de −1.
+h: Mira qué prueba pide cada pregunta y calcula su estadístico.
+h: ¿Pasa del crítico? Toma de la lista un p-valor menor que α. ¿No pasa? Toma uno mayor.
+h: Escribe cuál escogiste y por qué. Compáralo con α y decide.
+h: Con dos colas el p-valor es el doble que con una.
+o: No los tomes a ciegas en el orden en que vienen: puede tocarte uno que contradiga tus propios datos. El p-valor dice si hay correlación. Que sea «fuerte» lo dice r, cerca de 1 o de −1.
 t: «p bajo, H₀ abajo».
 
-#H6 | 4 | 5.16 | Prueba con conteos: ajuste e independencia | 24 | conteos | 47
+#H6 | 4 | 5.16 | Prueba con conteos: ajuste e independencia | 24 | conteos | 63
 v: cuántos cayeron en cada categoría; «¿se reparten por igual?»; «a razón de 5:2:2:1»; «¿depende de…?»
 f: \chi^2=\sum\frac{(o-e)^2}{e}
 f: e=\frac{\text{total de fila}\times\text{total de columna}}{\text{total}} || tabla de dos categorías
@@ -397,7 +401,7 @@ h: Suma todo y compara con la tabla.
 h: Rechazas si tu χ² es mayor.
 o: Siempre es cola derecha. Se usan los conteos, no los porcentajes.
 
-#H7 | 4 | 5.17 | Cuando los datos no son normales | 22 | rangos | 48 a 50
+#H7 | 4 | 5.17 | Cuando los datos no son normales | 22 32 | rangos | 12 y 65
 v: Shapiro-Wilk con p menor que α; «sin suponer normalidad»; «prueba del signo»; «rango con signo»; mediana
 f: w=\min(w_+,\,w_-)\qquad u=w-\frac{n(n+1)}{2}
 d: Signo: Tabla A.1 con p = 0,5. Rango con signo: A.16. Suma de rangos: A.17.
@@ -407,7 +411,7 @@ h: Quita las diferencias que valen 0, ordena sin mirar el signo y pon rangos. En
 h: Suma los rangos y compara con la tabla.
 o: Aquí rechazas cuando el resultado es menor o igual que el de la tabla. Es al revés que en las demás.
 
-#F1 | 5 | 6.2 | Soporte, núcleo y grado de pertenencia | 25 | difusa | 52
+#F1 | 5 | 6.2 | Soporte, núcleo y grado de pertenencia | 25 | difusa | 69
 v: gráfica con trapecios; «soporte y núcleo»; «grado de pertenencia»; «negación»
 f: \mu=\frac{x-A}{B-A} || en la subida
 f: \mu=\frac{D-x}{D-C} || en la bajada
@@ -419,7 +423,7 @@ h: Negación: 1 menos el grado. La figura se da la vuelta.
 o: Mira bien los números del eje: a veces está escrito al revés.
 t: «A–B sube, B–C techo, C–D baja».
 
-#F2 | 5 | 6.3 | Hallar x a partir del grado | 25 | difusa | 52
+#F2 | 5 | 6.3 | Hallar x a partir del grado | 25 | difusa | 69
 v: «¿con qué valor el grado es 0,6?»; «¿cuál debe ser el valor de TE si μ = 0,3?»
 f: x=A+\mu\,(B-A) || en la subida
 f: x=D-\mu\,(D-C) || en la bajada
@@ -427,7 +431,7 @@ h: Despeja en la subida y en la bajada: casi siempre hay dos respuestas.
 h: Si te dan varios grados a la vez, busca un mismo x que los cumpla todos.
 o: Si ningún x los cumple, escribe que los datos son inconsistentes. Detectarlo suma puntos.
 
-#F3 | 5 | 6.4 | Grado de una frase con «y», «o», «no» | 25 27 | sistema | 52
+#F3 | 5 | 6.4 | Grado de una frase con «y», «o», «no» | 25 27 33 | sistema | 13 y 69
 v: «caliente o fría»; «media y alta»; «no muchos»; te dan los grados
 f: \text{Y}=\min\qquad \text{O}=\max\qquad \text{NO}=1-\mu
 h: Resuelve primero los «no».
@@ -445,7 +449,7 @@ h: Dibuja trapecios que se crucen. El valor que se busca va en el núcleo.
 h: Haz la tabla de reglas SI… Y… ENTONCES…
 o: Cualquier propuesta razonable vale si la justificas y no deja huecos sin etiqueta.
 
-#F5 | 5 | 6.6 | Sistema difuso completo con centro de gravedad | 26 27 | sistema | 55 y 57
+#F5 | 5 | 6.6 | Sistema difuso completo con centro de gravedad | 26 27 | sistema | 72 y 74
 v: reglas SI… ENTONCES…; dos entradas con su número; «¿a qué velocidad debe…?»; «centro de gravedad»
 f: \text{COG}=\frac{\sum x_i\,\mu_i}{\sum\mu_i}
 h: Fuzzifica: el grado de cada entrada en cada etiqueta.
@@ -456,11 +460,57 @@ h: Divide la suma de x·μ entre la suma de μ.
 o: En las rectas inclinadas, μ es el menor entre la recta y el corte.
 t: Es una media ponderada: cae donde la figura pesa más.
 
-#F6 | 5 | 6.7 | Sacar el número final de otra manera | 26 | sistema | 59 y 60
+#F6 | 5 | 6.7 | Sacar el número final de otra manera | 26 33 | sistema | 13 y 76
 v: «funciones puntuales»; un solo número por etiqueta; te dan una función para el resultado
 f: \frac{\sum x_k\,\mu_k}{\sum\mu_k} || cada etiqueta es un número
 h: ¿Te dan una función? Pon los grados y calcula tal cual.
 h: ¿Cada etiqueta es un número? Media de esos números pesada con los grados.
 h: ¿Son trapecios? Centro de gravedad con tabla.
 o: La función que te dan se aplica como está, aunque el resultado quede fuera del rango.
+
+#M1 | 7 | 9.4 | Dividir sin calculadora | 29 | | 15
+v: p̂ = x/n; una división con decimales abajo; χ² y F, que siempre acaban dividiendo
+f: \frac{17}{25}=\frac{68}{100}=0,68 || el de abajo llega a 100
+f: \frac{2,6}{0,45}=\frac{260}{45}=\frac{52}{9}=5,78 || con decimales abajo
+h: Simplifica: divide arriba y abajo entre el mismo número.
+h: ¿Abajo hay 2, 4, 5, 20, 25 o 50? Multiplica arriba y abajo hasta llegar a 10 o a 100.
+h: ¿Abajo hay decimales? Corre la coma los mismos lugares arriba y abajo.
+h: Si no sale, divide como en la escuela. Cada vez que bajas un cero escribes una sola cifra.
+h: Comprueba: el resultado por el de abajo tiene que dar el de arriba.
+o: 9/20 no es 0,405. Compruébalo: 0,405 · 20 = 8,1. Es 45/100 = 0,45.
+t: Entre 0,05 es por 20; entre 0,02 es por 50; entre 0,25 es por 4.
+
+#M2 | 7 | 9.4 | Sacar una raíz sin calculadora | 29 | | 15 y 94
+v: el error estándar de una proporción; la s cuando te dan la varianza; √n cuando n no es 16, 25 o 36
+f: \sqrt{0,0018}\;\to\;\sqrt{18}=4,24\;\to\;0,0424
+h: Corre la coma de dos en dos hasta que quede un número entre 1 y 100.
+h: Busca entre qué cuadrados está: 18 está entre 16 (4²) y 25 (5²).
+h: Prueba con un decimal: 4,2² = 17,64 y 4,3² = 18,49. Es 4,2 y un poco.
+h: Regresa la coma la mitad de los lugares que la corriste.
+h: Comprueba: el resultado por sí mismo tiene que dar lo de adentro.
+o: La raíz de un número menor que 1 es más grande que él: √0,01 es 0,1, no 0,01.
+t: La coma sale de dos en dos y regresa de uno en uno.
+
+#M3 | 7 | 9.4 | Decidir sin sacar la raíz | 29 32 | | 17
+v: solo te piden decidir; la raíz de abajo es fea; vas a comparar z o t con el valor de la tabla
+f: z^2=\frac{(\hat p-p_0)^2}{p_0\,q_0/n}\qquad t^2=\frac{(\bar x-\mu_0)^2}{s^2/n}
+f: 1,645^2=2,71\qquad 1,96^2=3,84\qquad 2,33^2=5,43\qquad 2,58^2=6,66
+h: ¿La muestra apunta al lado contrario de H₁? No se rechaza, y no hay que calcular nada más.
+h: Eleva al cuadrado la resta de arriba.
+h: Divídela entre lo que está dentro de la raíz.
+h: Compárala con el crítico al cuadrado: si es mayor, se rechaza H₀.
+o: Al elevar al cuadrado se pierde el signo. Mira primero de qué lado cae.
+t: Los dos al cuadrado, o ninguno.
+
+#M4 | 7 | 9.2 | Qué tabla, qué fila y qué columna | 28 | | 8 y 97
+v: «¿de dónde sale 2,131?»; hay que escoger entre z, t y χ²; no sabes si va α o α/2
+f: 95\,\%\to0,025\qquad 98\,\%\to0,01\qquad 99\,\%\to0,005 || lo que queda en cada cola de un intervalo
+f: t_{0,025;\,15}=2,131\qquad z_{0,025}=1,96
+d: La fila de t y de χ² son los grados de libertad: n − 1 con una muestra y n₁ + n₂ − 2 con dos. La columna es el área que queda a la derecha.
+h: Proporción: z. Desviación o varianza: χ². Comparar dos varianzas: F.
+h: Media: z si te dan σ o si n ≥ 30. Si solo tienes s, n < 30 y la población es normal, t.
+h: Intervalo, o H₁ con ≠: columna α/2. Una sola cola: columna α.
+h: En χ² la cola izquierda se busca en la columna 1 − α.
+o: Con 98 % no va 1,96: ese es el de 95 %.
+t: Lo que sobra de la confianza se parte en dos.
 `;

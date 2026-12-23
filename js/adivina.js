@@ -45,4 +45,12 @@ D4 | D3 H5 H3 | De cuatro navegadores se da la media y la desviación del tiempo
 D2 | D1 D3 P6 | [[Si la media es 2]], ¿cuánto vale [[la frecuencia que falta]]?
 D5 | D1 D3 D4 | Se anota el navegador que usa cada persona. [[¿Qué tipo de variable]] es? ¿Tiene mediana?
 D3 | D1 D4 E2 | Tiempos de búsqueda: 0,84; 0,79; 0,81… Halle la [[media]], la [[mediana]] y la [[desviación estándar]].
+E4 | E2 H1 E5 | De 25 reparaciones, 10 demoraron más de tres días. La media fue de 2,8 días. Calcule un [[intervalo de confianza]] para la [[proporción]] real.
+E5 | E3 E4 H1 | ¿Qué [[tan grande debería ser la muestra]] para que el estimado esté [[dentro del 0,05]] de la verdadera proporción?
+E3 | E5 E2 H4 | Si aumenta el tamaño de la muestra y se mantiene la confianza, [[¿cómo cambia la precisión]]?
+H3 | E6 H2 H5 | Para que el servicio sea estable, los tiempos deben tener [[una variabilidad aproximada]] de 0,8 días. Decida si el equipo cumple.
+H4 | PV H2 E3 | La [[probabilidad de aceptar la hipótesis nula cuando es falsa]] es de 0,05. ¿Cuál es la [[potencia]] de la prueba?
+H5 | H2 H7 E7 | El equipo B plantea que, como [[promedio]], repara [[en menos tiempo que el equipo A]]. Los tiempos de los dos son normales.
+H7 | H5 H2 H3 | Hay que comparar los [[dos equipos]], pero se demuestra que los tiempos [[no se distribuyen normalmente]].
+F6 | F5 F1 F4 | La prioridad es [[10 si es baja, 50 si es media y 90 si es alta]]. Con los grados de cada regla, ¿qué prioridad sale?
 `;

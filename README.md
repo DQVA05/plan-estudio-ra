@@ -5,9 +5,9 @@ Página para estudiar Razonamiento Aproximado: https://dqva05.github.io/plan-est
 | Parte | Qué hace |
 |---|---|
 | Detector | Pegas un enunciado, marca las palabras que lo delatan, dice qué tipo de problema es cada inciso y, si trae los números, lo resuelve paso a paso |
-| Chivos | 43, uno por tipo de problema: cómo reconocerlo, fórmula, qué escribir, el error típico y un truco. Se pueden imprimir |
-| Practicar | 27 ejercicios con pistas de una en una, «Adivina el tema» y un examen sorpresa con reloj |
-| Calculadora | 19 cálculos con los pasos escritos como en la prueba |
+| Chivos | 47, uno por tipo de problema y cuatro de cuentas a mano: cómo reconocerlo, fórmula, qué escribir, el error típico y un truco. Se pueden imprimir |
+| Practicar | 33 ejercicios con pistas de una en una, un entrenador de cuentas a mano, «Adivina el tema» y un examen sorpresa con reloj |
+| Calculadora | 19 cálculos con los pasos escritos como en la prueba y cada cuenta hecha a mano |
 | Tarjetas | Las tarjetas de repaso de la sección 11 del plan |
 | Plan | El plan completo, con índice y soluciones que se tapan y destapan |
 
@@ -20,6 +20,7 @@ Funciona sin internet después de abrirla una vez. En el iPad: Compartir, «Agre
 - Los chivos están en `js/chivos.js`, los ejercicios en `js/ejercicios.js` y el juego en `js/adivina.js`. Son texto; arriba de cada archivo se explica el formato.
 - El detector (`js/detector.js`) busca frases. Para que reconozca una nueva, agrégala a su lista, sin tildes.
 - El lector (`js/lector.js`) saca los números del enunciado y los pone en la calculadora que toca. Siempre enseña lo que leyó y lo que supuso; si falta un dato, lo dice y no resuelve.
+- `js/mano.js` enseña cómo se hace cada cuenta sin calculadora: lee la fórmula de cada paso, la parte de adentro hacia afuera y redondea a cuatro cifras, como en papel. También trae el entrenador de «Practicar».
 - `js/conjunta.js` lee las tablas y las fórmulas de distribución conjunta y contesta cada inciso. Las densidades continuas (las de integrar) no las resuelve.
 - `js/difuso.js` es la calculadora del sistema difuso completo y también lee las variables, las etiquetas y las reglas del enunciado. Los trapecios casi siempre están en una figura, así que esos números los escribe la persona.
 - `js/red.js` es la calculadora de redes bayesianas (probabilidad, manto de Markov e independencia, con el dibujo de la red). También pasa la pregunta del enunciado a símbolos; las flechas y las tablas las escribe la persona, porque están en la figura.

@@ -35,7 +35,7 @@
 <section class="vista" id="v-detector" hidden>
 <div class="inicio">
 <div>
-<div class="cab"><h1>El chivo de Razonamiento Aproximado</h1><p>La prueba es a libro abierto y en papel: llevar chivos está permitido. Pega un enunciado: te digo qué tema es cada inciso, qué fórmula va y qué escribir. Si trae los números, te lo resuelvo paso a paso.</p></div>
+<div class="cab"><h1>El chivo de Razonamiento Aproximado</h1><p>La prueba es a libro abierto, en papel y sin calculadora: llevar chivos está permitido. Pega un enunciado: te digo qué tema es cada inciso, qué fórmula va y qué escribir. Si trae los números, te lo resuelvo paso a paso, con las cuentas hechas a mano.</p></div>
 <div class="enun" id="enun"></div>
 <details class="palabras"><summary>¿Lo tienes en papel? Toca las palabras que ves</summary><div class="toca" id="toca"></div></details>
 <div class="salida angosto" id="salida" aria-live="polite"></div>
@@ -100,6 +100,8 @@
 | PH de proporción y de media (z y t) + Shapiro-Wilk | 1ra conv.-5, 2da conv.-5 | §5.9–§5.11 |
 | PH de varianza (χ²), errores tipo I/II, **potencia** | PP2-2, **3ra conv.-5** | §5.12–§5.13 |
 | Comparar dos medias | PP2-2 | §5.14 |
+| **PP2 2026-2027, el más reciente: proporción (puntual, IC del 98 % y tamaño de muestra), variabilidad (χ² de dos colas), dos medias, potencia y suma de rangos** | PP2 2026-2027 | §5.4–§5.5, §5.12–§5.14, §5.17 |
+| **Difusa con una salida de un solo punto** | PP2 2026-2027 | §6.7 |
 | χ² de bondad de ajuste / independencia, no paramétricas | CP10 | §5.16–§5.17 |
 | Difusos: soporte, núcleo, grado, negación, despejar x | 2da conv.-6 | §6.2–§6.3 |
 | Sistema difuso completo (Mamdani + COG) | 1ra conv.-6, **3ra conv.-6** | §6.4–§6.6 |
@@ -1350,8 +1352,10 @@ $$F=\frac{s_1^{2}}{s_2^{2}}\qquad t=\frac{\bar x_1-\bar x_2}{s_p\sqrt{\frac{1}{n
 
 La colección da p-values = {0,01; 0,09; 0,006; 0,005; 0,03; 0,08; 0,005; 0,9; …} porque algunos datos no vienen en el enunciado (solo el nombre de la variable). **Cómo usarlos:**
 1. Identifica la prueba que corresponde (correlación, normalidad, F, t…).
-2. Toma el p-valor de esa prueba.
+2. Si tienes datos, calcula el estadístico y compáralo con el crítico. Toma de la lista un p-valor que diga lo mismo: menor que α si pasa del crítico, mayor si no pasa. Escribe cuál tomaste.
 3. **Rechaza H₀ si p < α.**
+
+No los tomes a ciegas en el orden en que vienen: en la PP2 2026-2027 el orden daría un p-valor que contradice los datos.
 
 Con α = 0,05 se rechaza con 0,01, 0,006, 0,005 y 0,03, y no se rechaza con 0,08, 0,09 y 0,9. **¡Con α = 0,04 (col. 4.1e) el 0,03 rechaza!**
 
@@ -1941,6 +1945,43 @@ Cola derecha (para RC de cola derecha y para el límite inferior de un IC):
 - [ ] Red bayesiana: ¿usé 1 − P para los complementos? ¿Sumé sobre las **ocultas**? ¿**Normalicé**?
 - [ ] Difusa: ¿leí bien el **sentido de los ejes**? Y = mín, O = máx, la misma salida en varias reglas = máx. ¿El COG cae donde la figura es «más gruesa»?
 - [ ] ¿Las probabilidades están entre 0 y 1? Si un dato es imposible, **dilo**: suma puntos.
+- [ ] Sin calculadora: ¿devolví cada división multiplicando? ¿Saqué la **raíz** antes de multiplicar por z? (§9.4)
+
+### 9.4 Cuentas sin calculadora
+
+En la prueba no se permite calculadora. Con tres cifras en cada paso basta, y para decidir una hipótesis solo hace falta saber de qué lado del valor crítico cae tu número. Puedes [practicarlas aquí](#cuentas): te digo si está bien y, si no, en qué te equivocaste.
+
+**Dividir.**
+- Simplifica y lleva el de abajo a 100: $\frac{17}{25}=\frac{68}{100}=0{,}68$.
+- Si abajo hay decimales, corre la coma igual arriba y abajo: $\frac{2{,}6}{0{,}45}=\frac{260}{45}=5{,}78$.
+- Compruébala al revés: $5{,}78\cdot45=260{,}1$.
+
+**Sacar una raíz.**
+- Corre la coma de dos en dos hasta que quede un número entre 1 y 100, saca esa raíz y regresa la coma la mitad de los lugares.
+- $\sqrt{0{,}0018}$: cuatro lugares, $\sqrt{18}=4{,}24$ (porque $4{,}2^2=17{,}64$ y $4{,}3^2=18{,}49$); regresas dos y queda $0{,}0424$.
+
+**Decidir sin sacar la raíz.** Compara cuadrados. Con $z=\frac{0{,}08}{\sqrt{0{,}0018}}$ calculas $z^2=\frac{0{,}0064}{0{,}0018}=\frac{64}{18}=3{,}56$. Es menor que $1{,}96^2=3{,}84$, así que no pasa de 1,96.
+
+| Crítico | 1,282 | 1,645 | 1,96 | 2,33 | 2,58 |
+|---|---|---|---|---|---|
+| Al cuadrado | 1,64 | 2,71 | 3,84 | 5,43 | 6,66 |
+
+**El error de una proporción.** El error estándar $\sqrt{\hat p\,\hat q/n}$ para los tamaños que más salen:
+
+| $\hat p$ (o $\hat q$) | n = 20 | n = 25 | n = 50 | n = 100 | n = 200 | n = 400 |
+|---|---|---|---|---|---|---|
+| 0,1 | 0,067 | 0,060 | 0,042 | 0,030 | 0,021 | 0,015 |
+| 0,2 | 0,089 | 0,080 | 0,057 | 0,040 | 0,028 | 0,020 |
+| 0,3 | 0,102 | 0,092 | 0,065 | 0,046 | 0,032 | 0,023 |
+| 0,4 | 0,110 | 0,098 | 0,069 | 0,049 | 0,035 | 0,024 |
+| 0,5 | 0,112 | 0,100 | 0,071 | 0,050 | 0,035 | 0,025 |
+
+Multiplícalo por $z$ y tienes el error del intervalo. Con $\hat p=0{,}4$, $n=25$ y 98 %: $2{,}33\cdot0{,}098=0{,}228$.
+
+**Atajos.**
+- Entre 0,05 es por 20; entre 0,02 es por 50; entre 0,0025 es por 400.
+- $2{,}33\cdot a=2a+0{,}33a$ y $1{,}96\cdot a=2a-0{,}04a$.
+- Si la muestra apunta al lado contrario de H₁, no se rechaza y no hay nada que calcular.
 
 ---
 
@@ -2049,6 +2090,7 @@ Coincide con el orden de prioridad del cronograma.
 <script defer src="js/adivina.js"></script>
 <script defer src="js/detector.js"></script>
 <script defer src="js/calculadora.js"></script>
+<script defer src="js/mano.js"></script>
 <script defer src="js/difuso.js"></script>
 <script defer src="js/conjunta.js"></script>
 <script defer src="js/red.js"></script>

@@ -7,8 +7,8 @@
   RA.guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   RA.dec = s => s.replace(/(\d),(\d)/g, '$1{,}$2');
   RA.tex = (t, d) => window.katex ? katex.renderToString(t, { displayMode: !!d, throwOnError: false }) : '<code>' + esc(t) + '</code>';
-  // texto corto con $fórmulas$, **negrita** y `código`
-  RA.linea = s => { const m = []; s = s.replace(/\$([^$\n]+)\$/g, (_, t) => { m.push(RA.tex(RA.dec(t))); return '\u0001' + (m.length - 1) + '\u0002'; }); return RA.gorro(esc(s)).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\u0001(\d+)\u0002/g, (_, i) => m[i]); };
+  // texto corto con $fórmulas$, $$fórmulas en su propia línea$$, **negrita** y `código`
+  RA.linea = s => { const m = []; s = s.replace(/\$\$([^$\n]+)\$\$/g, (_, t) => { m.push('<span class="fol">' + RA.tex(RA.dec(t), true) + '</span>'); return '\u0001' + (m.length - 1) + '\u0002'; }).replace(/\$([^$\n]+)\$/g, (_, t) => { m.push(RA.tex(RA.dec(t))); return '\u0001' + (m.length - 1) + '\u0002'; }); return RA.gorro(esc(s)).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\u0001(\d+)\u0002/g, (_, i) => m[i]); };
   // x̄, p̂, q̂… con las letras de las fórmulas, para que se vean igual en cualquier equipo
   const gorros = {}; RA.gorro = h => h.replace(/([a-zμσ])([\u0302\u0304])/g, (m, a, b) => gorros[m] || (gorros[m] = RA.tex((b === '\u0304' ? '\\bar ' : '\\hat ') + ({ μ: '\\mu', σ: '\\sigma' }[a] || a))));
   Object.assign(RA, { $, $$, crea, esc });
@@ -28,7 +28,7 @@
     `<div class="pl"><h4>Fórmula</h4>${c.f.map(([f, k]) => `<div class="fo">${f.split('\\qquad').map(q => RA.tex(RA.dec(q.trim()), true)).join('')}</div>${k ? `<p class="cu">${g(cap(k))}</p>` : ''}`).join('')}${c.d ? `<p class="de">${g(c.d)}</p>` : ''}</div>` +
     `<div class="pl"><h4>Qué escribir</h4><ol>${c.h.map(x => `<li>${g(x)}</li>`).join('')}</ol></div>` +
     `<div class="pl"><h4 class="ojo">Ojo</h4><p>${g(c.o)}</p>${c.tr ? `<h4 class="tru">Para recordarlo</h4><p>${g(c.tr)}</p>` : ''}</div></div>` +
-    `<div class="ch-pie"><a class="bt mini" href="#sec-${c.sec}">Verlo resuelto en el plan</a>${c.ej.map(n => `<a class="bt mini" href="#ejercicio-${n}">Ejercicio ${n}</a>`).join('')}${c.calc ? `<a class="bt mini" href="#calc-${c.calc}">Calcular</a>` : ''}<button type="button" class="bt mini c${c.t} dom" data-dom="${c.id}" aria-pressed="${RA.domina().includes(c.id)}">Lo domino</button>${c.guia ? `<span class="pag">Guía en PDF, p. ${c.guia}</span>` : ''}</div>`;
+    `<div class="ch-pie"><a class="bt mini" href="#sec-${c.sec}">Verlo resuelto en el plan</a>${c.ej.map(n => `<a class="bt mini" href="#ejercicio-${n}">Ejercicio ${n}</a>`).join('')}${c.calc ? `<a class="bt mini" href="#calc-${c.calc}">Calcular</a>` : ''}${c.t === 7 ? '<a class="bt mini" href="#cuentas">Practicar cuentas</a>' : ''}<button type="button" class="bt mini c${c.t} dom" data-dom="${c.id}" aria-pressed="${RA.domina().includes(c.id)}">Lo domino</button>${c.guia ? `<span class="pag">Guía en PDF, p. ${c.guia}</span>` : ''}</div>`;
   const abrir = (el, si, anima) => {
     const b = $('.ch-t button', el), c = RA.CHIVOS[el.dataset.id];
     if (si && !$('.tira', el)) el.append(...crea('<div>' + tira(c) + '</div>').children);
@@ -51,7 +51,7 @@
   let filtro = 0;
   const vChivos = () => {
     const v = $('#v-chivos'); if (v.firstChild) return;
-    v.innerHTML = `<div class="cab"><h1>Los 43 chivos</h1><p>Uno por cada tipo de problema. Ábrelo y tienes cómo reconocerlo, la fórmula, qué escribir y el error que más cuesta.</p></div><input class="busca" type="search" placeholder="Buscar: varianza, urna, trapecio…" aria-label="Buscar un chivo"><div class="filtros" role="group" aria-label="Tema"><button type="button" class="todos" data-t="0" aria-pressed="true">Todos</button>${Object.entries(RA.TEMAS).map(([k, t]) => `<button type="button" class="c${k}" data-t="${k}" aria-pressed="false">${t.n}</button>`).join('')}</div><div class="fila" style="margin-bottom:22px"><button type="button" class="bt mini" id="ch-todos">Abrir todos</button><button type="button" class="bt mini" id="ch-imp">Imprimir para llevar</button></div><div class="mazo"></div><p class="nada" hidden>Ningún chivo tiene esas palabras. Prueba con una sola, por ejemplo «media».</p>`;
+    v.innerHTML = `<div class="cab"><h1>Los ${Object.keys(RA.CHIVOS).length} chivos</h1><p>Uno por cada tipo de problema. Ábrelo y tienes cómo reconocerlo, la fórmula, qué escribir y el error que más cuesta.</p></div><input class="busca" type="search" placeholder="Buscar: varianza, urna, trapecio…" aria-label="Buscar un chivo"><div class="filtros" role="group" aria-label="Tema"><button type="button" class="todos" data-t="0" aria-pressed="true">Todos</button>${Object.entries(RA.TEMAS).map(([k, t]) => `<button type="button" class="c${k}" data-t="${k}" aria-pressed="false">${t.n}</button>`).join('')}</div><div class="fila" style="margin-bottom:22px"><button type="button" class="bt mini" id="ch-todos">Abrir todos</button><button type="button" class="bt mini" id="ch-imp">Imprimir para llevar</button></div><div class="mazo"></div><p class="nada" hidden>Ningún chivo tiene esas palabras. Prueba con una sola, por ejemplo «media».</p>`;
     const m = $('.mazo', v), plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     for (const [k, t] of Object.entries(RA.TEMAS)) { m.append(crea(`<h2 class="c${k}" data-t="${k}"><mark>${t.n}</mark></h2>`)); for (const c of Object.values(RA.CHIVOS)) if (c.t === +k) { const e = RA.chivo(c.id); e.id = 'chivo-' + c.id; m.append(e); } }
     const bus = $('.busca', v), ver = () => {
@@ -146,25 +146,26 @@
   };
 
   /* ---------- Ruta de hoy, avance y lista ---------- */
-  const RUTA = [['Intervalos y pruebas de hipótesis', 90, '#sec-5', 4], ['Probabilidad, Bayes y distribuciones', 60, '#sec-3', 2], ['Redes bayesianas', 45, '#sec-4', 3], ['Lógica difusa', 45, '#sec-6', 5], ['Estadística descriptiva', 30, '#sec-2', 1], ['Simulacro: 3ra convocatoria', 30, '#sec-7.1', 7], ['Hoja de fórmulas', 15, '#sec-9', 7]];
+  // nombre, minutos, enlace, color, número con el que se guarda la marca
+  const RUTA = [['Cuentas sin calculadora', 15, '#cuentas', 7, 7], ['Intervalos y pruebas de hipótesis', 70, '#sec-5', 4, 0], ['Prueba gemela de la PP2 de este curso', 45, '#ejercicio-30', 4, 8], ['Distribución conjunta', 30, '#sec-3.12', 2, 1], ['Redes bayesianas', 40, '#sec-4', 3, 2], ['Lógica difusa', 40, '#sec-6', 5, 3], ['Probabilidad y descriptiva, un repaso', 20, '#sec-3', 1, 4], ['Simulacro: 3ra convocatoria', 30, '#sec-7.1', 7, 5], ['Hoja de fórmulas', 10, '#sec-9', 7, 6]];
   const hora = d => d.toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?([ap])\.?\s?m\.?/i, ' $1.m.');
   const dur = m => m >= 60 ? (m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : `${m / 60} h`) : m + ' min';
   const ruta = () => {
     const s = RA.lee('ra-ruta', { ok: [] }); if (!Array.isArray(s.ok)) s.ok = []; const now = Date.now(); if (s.ini && now - s.ini > 16 * 36e5) { delete s.ini; }
     let t = s.ini ? new Date(s.ini) : null;
-    const li = RUTA.map(([n, m, h, c], i) => { let x = dur(m), ah = ''; if (t) { const f = new Date(+t + m * 6e4); x = hora(t); if (now >= +t && now < +f) ah = ' ahora'; t = f; } return `<li class="c${c}${ah}${s.ok.includes(i) ? ' hecho' : ''}"><label><input type="checkbox" data-i="${i}" ${s.ok.includes(i) ? 'checked' : ''} aria-label="Terminé ${n}"></label><a href="${h}"><span>${n}</span></a><time>${x}</time></li>`; }).join('');
-    $('#ruta').innerHTML = `<h2>Tu ruta de hoy</h2><p class="chica" style="margin:0">Va de lo que más sale a lo que menos. Son 5 h 15 min.</p><ol class="ruta">${li}</ol><div class="fila"><button type="button" class="bt mini lleno" id="r-ya">${s.ini ? 'Contar desde ahora' : 'Empezar ahora'}</button>${s.ini ? '<button type="button" class="bt mini" id="r-no">Quitar las horas</button>' : ''}</div><p class="chica">${t ? `Terminas a las ${hora(t)} si no paras. ` : ''}Antes de dormir, 10 minutos de <a href="#tarjetas">tarjetas</a>. Al despertar, 15 minutos con la hoja de fórmulas y las que fallaste.</p>`;
+    const li = RUTA.map(([n, m, h, c, i]) => { let x = dur(m), ah = ''; if (t) { const f = new Date(+t + m * 6e4); x = hora(t); if (now >= +t && now < +f) ah = ' ahora'; t = f; } return `<li class="c${c}${ah}${s.ok.includes(i) ? ' hecho' : ''}"><label><input type="checkbox" data-i="${i}" ${s.ok.includes(i) ? 'checked' : ''} aria-label="Terminé ${n}"></label><a href="${h}"><span>${n}</span></a><time>${x}</time></li>`; }).join('');
+    $('#ruta').innerHTML = `<h2>Tu ruta de hoy</h2><p class="chica" style="margin:0">Son ${dur(RUTA.reduce((x, y) => x + y[1], 0))}. Empieza por las cuentas, porque en la prueba no hay calculadora, y sigue por lo que más sale.</p><ol class="ruta">${li}</ol><div class="fila"><button type="button" class="bt mini lleno" id="r-ya">${s.ini ? 'Contar desde ahora' : 'Empezar ahora'}</button>${s.ini ? '<button type="button" class="bt mini" id="r-no">Quitar las horas</button>' : ''}</div><p class="chica">${t ? `Terminas a las ${hora(t)} si no paras. ` : ''}Antes de dormir, 10 minutos de <a href="#tarjetas">tarjetas</a>. Al despertar, 15 minutos con la hoja de fórmulas y las que fallaste.</p>`;
     $('#ruta').onchange = e => { const i = +e.target.dataset.i; s.ok = e.target.checked ? [...s.ok, i] : s.ok.filter(x => x !== i); RA.guarda('ra-ruta', s); ruta(); };
-    $('#r-ya').onclick = () => { let falta = 0; for (let i = 0; i < RUTA.length && s.ok.includes(i); i++) falta += RUTA[i][1]; s.ini = Date.now() - falta * 6e4; RA.guarda('ra-ruta', s); ruta(); };
+    $('#r-ya').onclick = () => { let falta = 0; for (let i = 0; i < RUTA.length && s.ok.includes(RUTA[i][4]); i++) falta += RUTA[i][1]; s.ini = Date.now() - falta * 6e4; RA.guarda('ra-ruta', s); ruta(); };
     if ($('#r-no')) $('#r-no').onclick = () => { delete s.ini; RA.guarda('ra-ruta', s); ruta(); };
   };
   const avance = () => {
     const d = RA.domina(), e = RA.lee('ra-ejercicios', {});
-    $('#avance').innerHTML = Object.entries(RA.TEMAS).map(([k, t]) => { const c = Object.values(RA.CHIVOS).filter(x => x.t === +k), ej = Object.keys(RA.EJ || {}).filter(n => RA.TEMA_EJ(+n) === +k), a = c.filter(x => d.includes(x.id)).length, b = ej.filter(n => e[n] === 'si').length; return `<a class="c${k}" href="#tema-${k}"><b>${t.n}</b><small>${a} de ${c.length} chivos${ej.length ? `, ${b} de ${ej.length} ejercicios` : ''}</small><i style="--v:${(a + b) / (c.length + ej.length)}"></i></a>`; }).join('') + '<p class="nota-av" style="margin:0;font-size:15.5px;color:var(--suave)">Marca «Lo domino» en un chivo o «Me salió» en un ejercicio y la barra se llena.</p>';
+    $('#avance').innerHTML = Object.entries(RA.TEMAS).map(([k, t]) => { const c = Object.values(RA.CHIVOS).filter(x => x.t === +k), ej = Object.keys(RA.EJ || {}).filter(n => RA.TEMA_EJ(+n) === +k), a = c.filter(x => d.includes(x.id)).length, b = ej.filter(n => e[n] === 'si').length; return `<a class="c${k}" href="#tema-${k}"><b>${t.n}</b><small>${a} de ${c.length} chivos${ej.length ? `, ${b} de ${ej.length} ejercicio${ej.length > 1 ? 's' : ''}` : ''}</small><i style="--v:${(a + b) / (c.length + ej.length)}"></i></a>`; }).join('') + '<p class="nota-av" style="margin:0;font-size:15.5px;color:var(--suave)">Marca «Lo domino» en un chivo o «Me salió» en un ejercicio y la barra se llena.</p>';
   };
   RA.avance = avance;
-  const LLEVA = ['Las tablas del Walpole: normal (A.3), t (A.4), χ² (A.5), F (A.6), rango con signo (A.16) y suma de rangos (A.17)', 'La hoja de fórmulas', 'Los chivos impresos: ábrelos y toca «Imprimir para llevar»', 'La guía ilustrada, por lo menos las páginas 69 a 81', 'Calculadora, lápiz, goma y hojas en blanco'];
-  const lleva = () => { const s = RA.lee('ra-lleva', []), u = $('#lleva'); u.innerHTML = LLEVA.map((x, i) => `<li><label><input type="checkbox" data-i="${i}" ${s.includes(i) ? 'checked' : ''}><span>${x}</span></label></li>`).join(''); u.onchange = e => { const i = +e.target.dataset.i, l = RA.lee('ra-lleva', []); RA.guarda('ra-lleva', e.target.checked ? [...l, i] : l.filter(x => x !== i)); }; };
+  const LLEVA = ['Las tablas del Walpole: normal (A.3), t (A.4), χ² (A.5), F (A.6), rango con signo (A.16) y suma de rangos (A.17)', 'La hoja de fórmulas', 'Los chivos impresos: ábrelos y toca «Imprimir para llevar»', 'La guía ilustrada de 104 páginas, por lo menos las páginas 4 a 17 y 88 a 104', 'Lápiz, goma y hojas en blanco. Calculadora no: en la prueba no se permite'];
+  const lleva = () => { const s = RA.lee('ra-lleva-2', []), u = $('#lleva'); u.innerHTML = LLEVA.map((x, i) => `<li><label><input type="checkbox" data-i="${i}" ${s.includes(i) ? 'checked' : ''}><span>${x}</span></label></li>`).join(''); u.onchange = e => { const i = +e.target.dataset.i, l = RA.lee('ra-lleva-2', []); RA.guarda('ra-lleva-2', e.target.checked ? [...l, i] : l.filter(x => x !== i)); }; };
 
   /* ---------- Plan completo ---------- */
   const slug = t => t.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
@@ -200,7 +201,8 @@
       const n0 = h.firstChild; let cod = '', c = porSec[h.dataset.n];
       if (n0 && n0.nodeType === 3) n0.nodeValue = n0.nodeValue.replace(/^(\d+\.\d+) Tipo (\w+) — /, (m, a, b) => { cod = b; return a + ' '; });
       const s = document.createElement('span'); s.append(...h.childNodes); h.append(s);
-      c = c || RA.CHIVOS[cod]; if (c) { if (cod || c.id === 'PV') h.prepend(crea(`<span class="cod">${cod && RA.CHIVOS[cod] ? cod : c.id}</span>`));
+      c = c || RA.CHIVOS[cod]; if (c && c.t === 7) h.after(crea('<div class="atajos"><a class="bt mini tema c7" href="#tema-7">Abrir los chivos de cuentas</a><a class="bt mini" href="#cuentas">Practicar cuentas</a></div>'));
+      else if (c) { if (cod || c.id === 'PV') h.prepend(crea(`<span class="cod">${cod && RA.CHIVOS[cod] ? cod : c.id}</span>`));
         h.after(crea(`<div class="atajos"><a class="bt mini tema" href="#chivo-${c.id}">Abrir el chivo ${c.id}</a>${c.ej.map(x => `<a class="bt mini" href="#ejercicio-${x}">Ejercicio ${x}</a>`).join('')}${c.calc ? `<a class="bt mini" href="#calc-${c.calc}">Calcular</a>` : ''}<button type="button" class="bt mini dom" data-dom="${c.id}" aria-pressed="${dom.includes(c.id)}">Lo domino</button></div>`)); }
     }
     for (const b of $$('p>strong:first-child,li>strong:first-child', doc)) { if (b.previousSibling && b.previousSibling.nodeValue && b.previousSibling.nodeValue.trim()) continue; const t = b.textContent; const k = /^(Cómo )?[Rr]econo/.test(t) ? 'rec' : /^(Trampa|Variantes \/ tr|Ojo|Cuidado|Error)/.test(t) ? 'ojo' : /^(Método|Pasos|Fórmula|Estadístico|Herramientas)/.test(t) ? 'met' : /^(Atajo|Truco|Memoria)/.test(t) ? 'tru' : ''; if (k) b.classList.add('lab', k); }
@@ -255,7 +257,7 @@
     if (h === 'chivos') { vChivos(); if (muestraVista('chivos')) arriba(alt.chivos); return; }
     if ((m = h.match(/^tema-(\d)$/))) { vChivos(); RA.filtraChivos(+m[1]); muestraVista('chivos'); arriba(); return; }
     if ((m = h.match(/^chivo-(\w+)$/)) && RA.CHIVOS[m[1]]) { vChivos(); const e = $('#chivo-' + m[1]); if (e.hidden) RA.filtraChivos(0); muestraVista('chivos'); abrir(e, true, true); lleva2(e); return; }
-    if (/^(practicar|adivina|examen|ejercicios|ejercicio-\d+)$/.test(h)) { const c = muestraVista('practicar'); RA.practica(h); if (c || h !== 'practicar') arriba(); return; }
+    if (/^(practicar|adivina|cuentas|examen|ejercicios|ejercicio-\d+)$/.test(h)) { const c = muestraVista('practicar'); RA.practica(h); if (c || h !== 'practicar') arriba(); return; }
     if ((m = h.match(/^calc(?:uladora|-(\w+))$/))) { const c = muestraVista('calculadora'); RA.calculadora(m[1]); if (c || m[1]) arriba(); return; }
     if (h === 'tarjetas') { tarjetas(); if (muestraVista('tarjetas')) arriba(); return; }
     const c = muestraVista('plan'); if (!listo) $('#v-plan').innerHTML = '<p>Abriendo el plan…</p>';
