@@ -76,7 +76,7 @@ window.RA = window.RA || {};
   const puntua = (S, C, G, prev, t, np, todo) => {
     // a(k): fuerza en el inciso; c(k): fuerza en el enunciado común
     const a = k => Math.min(S[k] || 0, 2), c = k => (C[k] ? 1 : 0), h = k => a(k) || c(k), R = {}, pon = (id, v) => { if (v > 0) R[id] = Math.max(R[id] || 0, v); };
-    const dif = c('grado') + c('si') + c('soporte') + a('grado') + a('si') > 0, red = h('red') || h('manto') || G, conj = h('conj');
+    const dif = c('grado') + c('si') + c('soporte') + a('grado') + a('si') > 0, red = h('red') || h('manto') || G, conj = h('conj') && !(red && /\bred(?:es)?\b/.test(todo) && !/\bmarginal|covarianza|f ?\( ?x|\bx e y\b|\btabla/.test(todo)); // en una red, «conjunta» es multiplicar siguiendo las flechas
     // qué parámetro: primero lo que dice el inciso, luego el enunciado
     const par = () => { const m = a('media') || a('phmed'), v = a('vari') || a('phvar'), p = a('prop'); if (p && (!m || (!a('phmed') && !v && S.prop > S.media))) return 'p'; if (v && !m) return 'v'; if (m) return a('phvar') && !a('phmed') ? 'v' : 'm'; if (prev) return prev; if (c('phvar') && !c('phmed')) return 'v'; if (c('prop') && !c('phmed')) return 'p'; if (c('media')) return 'm'; return c('vari') ? 'v' : c('prop') ? 'p' : ''; };
     const q = par(), dos = h('dosg') || h('dosn') || /\b([a-z]{4,}) (?:a|1)\b(?=[^]*\b\1 (?:b|2)\b)/.test(todo), pro = q === 'p';
@@ -85,7 +85,7 @@ window.RA = window.RA || {};
     if (a('disen') && !dif) pon('F4', 7); if (a('despx') && (dif || a('logica'))) pon('F2', 9); if (a('single')) pon('F6', 7); if (a('logica') && !dif) pon('F3', 5);
     // redes
     pon('B2', 10 * a('manto')); pon('B5', 9 * a('indep')); if (red && !dif && !conj && /\bindepend/.test(t)) pon('B5', 8);
-    if (red && !dif) { pon('B3', 3 + 4 * (a('prred') ? 1 : 0)); pon('B4', 3 + 3 * (a('causa') ? 1 : 0)); if (a('prred')) pon('B4', 4); }
+    if (red && !dif) { pon('B3', 3 + 4 * (a('prred') ? 1 : 0)); pon('B4', 3 + 3 * (a('causa') ? 1 : 0)); if (a('prred')) pon('B4', 4); if (a('conj') && !conj) pon('B3', 9); }
     if (h('sint') && red) pon('B1', 6); if (h('sint')) { pon('B1', 4 * a('sint') + 3 * c('sint') + 2 * a('causa')); }
     // conjunta
     if (conj) pon('P11', 6 + 3 * a('conj')); if (a('disc')) pon('P6', conj ? 5 : 8);
