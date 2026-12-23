@@ -103,7 +103,7 @@
     const alaCalc = (b, huecos) => b.addEventListener('click', () => { RA.ponCalc(calc, l.v || {}, huecos); location.hash = 'calc-' + calc; });
     if (l.leido.length) e.append(crea(`<p class="leyo"><b>${l.palabra ? 'Parto de' : primera && l.sol ? 'Esto leí. Compáralo con tu enunciado:' : 'Leí'}</b>${l.leido.map(dato).join('')}</p>`));
     if (!l.sol) {
-      e.append(crea(`<p>${l.nota ? g(l.nota) : `Para resolverlo falta ${g(junta(l.falta, 'y'))}.`}</p>`));
+      e.append(crea(`<p>${l.nota ? g(l.nota) : `Para resolverlo falta${l.falta.length > 1 || /^l[oa]s /.test(l.falta[0]) ? 'n' : ''} ${g(junta(l.falta, 'y'))}.`}</p>`));
       if (calc) { const b = crea(`<button type="button" class="bt mini">${l.nota ? 'Abrir la calculadora' : 'Escribir lo que falta'}</button>`), f = crea('<div class="fila"></div>'); alaCalc(b, !l.nota); f.append(b); e.append(f); }
       return e;
     }
@@ -118,8 +118,8 @@
   };
   const pinta = (r, s, anima, enun) => {
     s.innerHTML = ''; let lec = []; if (enun) try { lec = RA.leer(enun, r); } catch (e) { lec = []; }
-    // con un enunciado suyo que se puede resolver, los chivos van cerrados: así caben juntos el tema, lo que leyó y la solución
-    let abiertos = enun && !MUESTRAS.includes(enun) && lec.some(l => l.sol) ? 1 : 0, primera = true; const con = r.partes.filter(x => x.r.length);
+    // con un enunciado suyo que se puede resolver, o al que solo le falta un dato, los chivos van cerrados: así caben juntos el tema, lo que leyó y la solución
+    let abiertos = enun && !MUESTRAS.includes(enun) && lec.some(l => l && (l.sol || (l.falta.length && l.leido.length))) ? 1 : 0, primera = true; const con = r.partes.filter(x => x.r.length);
     if (!con.length) { s.innerHTML = NADA; return; }
     r.partes.forEach((x, i) => {
       const d = crea('<div class="inciso"></div>'), corto = x.txt.length > 150 ? x.txt.slice(0, 150).replace(/\s\S*$/, '') + '…' : x.txt;

@@ -136,7 +136,7 @@ window.RA = window.RA || {};
     while ((m = re.exec(t))) {
       const i = m.index + m[1].length, k = m[2].replace(/[()]/g, ''), n = k.length === 1 && k !== 'i' && k !== 'v' ? k.charCodeAt(0) - 96 : 0, ant = (t.slice(0, i).match(/(\S)\s*$/) || [])[1] || '';
       if (/[A-Z]/.test(texto[i]) || (texto[i] === '(' && /[A-Z]/.test(texto[i + 1]))) { if (!/^parte/.test(k) && (texto[i] === '(' || (/[\p{L}=,]/u.test(ant)))) continue; }
-      const letra = /[\p{L}\d]/u.test(ant); if (/[=+−*/<>|-]/.test(ant)) continue;
+      const letra = /[\p{L}\d]/u.test(ant); if (/[=+−*/<>|-]/.test(ant) && !/\n[ \t]*$/.test(t.slice(0, i))) continue; // «P(b | a)» no es un inciso, pero un renglón que empieza en a) sí
       if (n && !(n === ult + 1 || (!letra && (n > ult || n === 1)))) continue;
       if (n) ult = n; cortes.push([i, i + m[2].length, k]);
     }

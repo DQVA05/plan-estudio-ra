@@ -18,6 +18,7 @@ window.RA = window.RA || {};
   const VACIA = new Set('y o e u a al de del por con en es son fue era para que se si no ni la el los las un una lo le como pero cuando donde entre sobre sin mas menos sean sea salgan salga salen tienen tiene tengan tenga esten estan lleguen llegue llegan llegaron ocurran usan usa dijeron dicen mejoraron mejoran apoyan apoya prefieren fueron eran cumplen respondieron veces'.split(' '));
   const tiempo = u => { u = (u || '').replace(/[²2]$/, ''); return TIEMPO[u] ? ['t', TIEMPO[u]] : CALEND[u] ? ['c', CALEND[u]] : null; };
 
+  const plano = s => RA.plano(s);
   const normal = s => RA.plano(s).replace(/[−–]/g, '-').replace(/[\u00a0\u202f]/g, ' ')
     .replace(/(\d) ?por ciento\b/g, '$1 %').replace(/\bcada mil\b/g, 'cada 1000').replace(/\bcada cien\b/g, 'cada 100').replace(/(\d) mil\b/g, '$1000')
     .replace(/\b(?:un )?cuarto de hora\b/g, '15 minutos').replace(/\b(?:una )?hora y media\b/g, '1,5 horas').replace(/\bmedia hora\b/g, '0,5 horas').replace(/\bmedi[oa] (minuto|dia|segundo|ano|mes|semana|kilo|metro|litro|grado|punto)\b/g, '0,5 $1s')
@@ -300,6 +301,14 @@ window.RA = window.RA || {};
     },
     D3: c => { const L = listasDe(c)[0]; return L ? { calc: 'datos', v: { x: L.x.map(x => N(x, 6)).join('; '), f: '' }, sup: [] } : null; },
   };
+  // conjunta y lógica difusa tienen su propio lector (js/conjunta.js y js/difuso.js), que trabaja con el texto tal como viene
+  A.P11 = c => {
+    const J = RA.conjunta.lee(c.todo); if (J) { const r = RA.conjunta.contesta(J, c.crudo), b = { calc: 'conjunta', v: J.v, leido: J.leido }; return r ? { ...b, sol: r } : b; }
+    if (/densidad|≤ ?[xy]\b|<=? ?[xy]\b|\b[xy] ?(?:≤|<)/.test(plano(c.todo))) return { nota: 'Es una densidad continua: en vez de sumar casillas se integra. Eso no lo sé hacer desde aquí. Sigue los pasos del chivo.' };
+    return { falta: ['la tabla con sus números'], calc: 'conjunta', v: {} };
+  };
+  A.F1 = c => RA.difuso.lee(c.todo, c.crudo); A.F2 = c => RA.difuso.inversa(c.todo, c.crudo); A.F3 = c => RA.difuso.frase(c.todo, c.crudo) || RA.difuso.lee(c.todo, c.crudo); A.F5 = A.F6 = c => RA.difuso.lee(c.todo, c.crudo, 1);
+
   /* ---------- Preguntas que se contestan con palabras ---------- */
   // Salen en casi todas las pruebas y se responden con lo ya resuelto: c.hechos son las pruebas de hipótesis de los
   // incisos anteriores y c.ult es lo último que se calculó. Devuelve { sol, leido, palabra } o null.
@@ -418,20 +427,20 @@ window.RA = window.RA || {};
     r = r || RA.detectar(texto); const nuevo = s => { const D = lee(s); D.nv = niveles(D); return D; }, base = nuevo(r.partes[0].k ? texto.slice(0, texto.indexOf(r.partes[0].k, Math.max(0, r.partes[0].a - r.partes[0].k.length - 2))) : ''), antes = [], hechos = []; let est = null, ph = null, ult = null;
     return r.partes.map(x => {
       const id = x.r[0] && x.r[0][0], own = nuevo(texto.slice(x.a, x.z)), sal = { k: x.k, id, leido: [], supuse: [], sobran: [], falta: [], nota: '' }; let q = null;
-      const c = { own, base, antes: [...antes].reverse(), est, ph, ult, hechos }; antes.push(own); if (!id) return sal;
+      const c = { own, base, antes: [...antes].reverse(), est, ph, ult, hechos, todo: texto, crudo: texto.slice(x.a, x.z) }; antes.push(own); if (!id) return sal;
       try { q = dicho(id, c); } catch (e) { q = null; if (RA.alFallar) RA.alFallar(e); }
       if (q) { sal.sol = q.sol; sal.leido = q.leido; sal.palabra = 1; return sal; }
       if (!A[id] || /^\s*¿?que prueba/.test(own.t)) return sal;
-      if (id !== 'E3' && TEORIA.test(own.t) && !PIDE.test(own.t)) return sal;
+      if (!/^(?:E3|P11|F\d)$/.test(id) && TEORIA.test(own.t) && !PIDE.test(own.t)) return sal;
       try { q = ph && ph.id === id && own.nv.length && /cambi\w* (?:su |la |tu )?(?:decision|conclusion|respuesta)/.test(own.t) ? { calc: ph.calc, v: { ...ph.v, al: own.nv[0].a } } : A[id](c); } catch (e) { q = null; if (RA.alFallar) RA.alFallar(e); } if (!q) return sal; // un texto raro nunca rompe la página
       if (q.nota) { sal.nota = q.nota; return sal; } if (q.falta) { // lo que sí se leyó va a la calculadora, con huecos en lo que falta
         sal.falta = q.falta; sal.calc = q.calc || (RA.CHIVOS && RA.CHIVOS[id] || {}).calc; sal.v = {}; for (const k in q.v || {}) sal.v[k] = typeof q.v[k] === 'number' && !isNaN(q.v[k]) ? N(q.v[k], 8) : q.v[k] || '';
-        if (q.calc) sal.leido = LEE[q.calc](sal.v).map(([a, b]) => [a, String(b).split(', ').filter(z => !/(?:= |undefined)$/.test(z)).join(', ')]).filter(l => l[1] && !/undefined/.test(l[1])); return sal; }
-      if (q.sol) { sal.sol = q.sol; sal.leido = q.leido; return sal; }
+        if (q.leido) sal.leido = q.leido; else if (q.calc) sal.leido = (LEE[q.calc] || (() => []))(sal.v).map(([a, b]) => [a, String(b).split(', ').filter(z => !/(?:= |undefined)$/.test(z)).join(', ')]).filter(l => l[1] && !/undefined/.test(l[1])); return sal; }
+      if (q.sol) { sal.sol = q.sol; sal.leido = q.leido; if (q.calc) { sal.calc = q.calc; sal.v = q.v; } return sal; }
       sal.calc = q.calc; sal.v = {}; for (const k in q.v) sal.v[k] = typeof q.v[k] === 'number' ? N(q.v[k], 8) : q.v[k]; sal.supuse = q.sup || [];
-      const w = {}; for (const k in sal.v) w[k] = /^[\d,−]+$/.test(sal.v[k]) ? N(num(sal.v[k]), 4) : sal.v[k]; sal.leido = [...(q.leido || []), ...LEE[q.calc](w)]; if (q.s2) { const i = sal.leido.findIndex(l => l[0] === 's'); if (i >= 0) sal.leido[i] = ['s', `√${N(q.s2)} = ${N(num(sal.v.s))}`]; }
+      const w = {}; for (const k in sal.v) w[k] = /^[\d,−]+$/.test(sal.v[k]) ? N(num(sal.v[k]), 4) : sal.v[k]; sal.leido = [...(q.leido || []), ...(LEE[q.calc] || (() => []))(w)]; if (q.s2) { const i = sal.leido.findIndex(l => l[0] === 's'); if (i >= 0) sal.leido[i] = ['s', `√${N(q.s2)} = ${N(num(sal.v.s))}`]; }
       try { sal.sol = RA.calculaCon(q.calc, sal.v); if (q.despues) q.despues(sal.sol); } catch (e) { sal.nota = e.msg || 'Con los números que leí no sale la cuenta. Revísalos en la calculadora.'; sal.sol = null; return sal; }
-      sal.sobran = sobran([base, own], sal, q);
+      if (LEE[q.calc]) sal.sobran = sobran([base, own], sal, q);
       const h = { k: x.k, id, calc: q.calc, v: sal.v, sol: sal.sol }; if (/^ic/.test(q.calc) && id !== 'E3') est = h; if (/^(?:ph|dosm|par|rang|cont)/.test(q.calc) && !q.ic) { hechos.push(h); if (q.calc !== 'conteos') ph = h; } if (/^(?:ic|ph|dosm|par|rang|cont)/.test(q.calc)) ult = h;
       return sal;
     });

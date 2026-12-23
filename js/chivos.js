@@ -427,7 +427,7 @@ h: Despeja en la subida y en la bajada: casi siempre hay dos respuestas.
 h: Si te dan varios grados a la vez, busca un mismo x que los cumpla todos.
 o: Si ningún x los cumple, escribe que los datos son inconsistentes. Detectarlo suma puntos.
 
-#F3 | 5 | 6.4 | Grado de una frase con «y», «o», «no» | 25 27 | | 52
+#F3 | 5 | 6.4 | Grado de una frase con «y», «o», «no» | 25 27 | sistema | 52
 v: «caliente o fría»; «media y alta»; «no muchos»; te dan los grados
 f: \text{Y}=\min\qquad \text{O}=\max\qquad \text{NO}=1-\mu
 h: Resuelve primero los «no».
@@ -445,7 +445,7 @@ h: Dibuja trapecios que se crucen. El valor que se busca va en el núcleo.
 h: Haz la tabla de reglas SI… Y… ENTONCES…
 o: Cualquier propuesta razonable vale si la justificas y no deja huecos sin etiqueta.
 
-#F5 | 5 | 6.6 | Sistema difuso completo con centro de gravedad | 26 27 | difusa | 55 y 57
+#F5 | 5 | 6.6 | Sistema difuso completo con centro de gravedad | 26 27 | sistema | 55 y 57
 v: reglas SI… ENTONCES…; dos entradas con su número; «¿a qué velocidad debe…?»; «centro de gravedad»
 f: \text{COG}=\frac{\sum x_i\,\mu_i}{\sum\mu_i}
 h: Fuzzifica: el grado de cada entrada en cada etiqueta.
@@ -456,7 +456,7 @@ h: Divide la suma de x·μ entre la suma de μ.
 o: En las rectas inclinadas, μ es el menor entre la recta y el corte.
 t: Es una media ponderada: cae donde la figura pesa más.
 
-#F6 | 5 | 6.7 | Sacar el número final de otra manera | 26 | difusa | 59 y 60
+#F6 | 5 | 6.7 | Sacar el número final de otra manera | 26 | sistema | 59 y 60
 v: «funciones puntuales»; un solo número por etiqueta; te dan una función para el resultado
 f: \frac{\sum x_k\,\mu_k}{\sum\mu_k} || cada etiqueta es un número
 h: ¿Te dan una función? Pon los grados y calcula tal cual.

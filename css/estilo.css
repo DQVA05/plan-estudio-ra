@@ -259,14 +259,14 @@ h2{font-size:clamp(23px,2.8vw,29px)}
 .pasos>li::before{content:counter(q) ".";position:absolute;left:0;font:700 19px/1.4 var(--mano);color:var(--azul)}
 .pasos p{margin:0 0 .3em}
 .pasos .fo{overflow-x:auto;overflow-y:hidden;padding:3px 0}
-.pasos .fo .katex-display{margin:.25em 0;text-align:left}.pasos .fo .katex-display>.katex{text-align:left;white-space:normal}
+.pasos .fo .katex-display{margin:.25em 0;text-align:left}.pasos .fo .katex-display+.katex-display{margin-top:.6em}.pasos .fo .katex-display>.katex{text-align:left;white-space:normal}
 .pasos .tabla{overflow-x:auto;margin:6px 0}
 .tabla td,.tabla th{border:1px solid var(--linea);padding:4px 10px;text-align:right}
 .tabla th{background:var(--sombra2)}
 .fin{border:2px solid var(--tinta);border-radius:12px 5px 14px 4px;padding:13px 16px;background:var(--c);color:#141d33;font:600 18.5px/1.45 var(--mano);margin:4px 0 0}
 .fin .katex{font-weight:400}
 .curva{display:block;width:100%;max-width:470px;height:auto;margin:6px 0 14px}
-.curva text{fill:var(--tinta);font:600 13px var(--texto)}
+.curva text{fill:var(--tinta);font:600 13px var(--texto);paint-order:stroke;stroke:var(--hoja);stroke-width:3.5px;stroke-linejoin:round}
 .error{color:var(--rojo);font-weight:600;margin:0}
 
 /* Tarjetas */
