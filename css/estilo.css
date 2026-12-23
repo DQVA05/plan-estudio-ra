@@ -84,6 +84,18 @@ h2{font-size:clamp(23px,2.8vw,29px)}
 .delata{margin:9px 2px 0;font-size:16px;line-height:1.75}
 .delata mark{margin:0 .12em}
 .otros{display:inline-flex;flex-wrap:wrap;gap:4px 14px}
+/* lo que leyó del enunciado y su solución */
+.resu{margin-top:12px;border:2px solid var(--tinta);border-radius:5px 14px 4px 16px;background:var(--hoja);padding:14px 16px 16px}
+.resu>p{margin:0 0 10px}
+.leyo{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 8px}
+.leyo>b{font-family:var(--mano);margin-right:3px;max-width:100%}
+.dato{border:1.5px solid var(--linea);border-radius:8px 6px 9px 5px;padding:3px 10px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dato i{font-style:normal;font-weight:400;color:var(--suave)}
+.supu{font-size:16px;line-height:1.5;color:var(--suave)}.supu b{color:var(--tinta)}
+.resu .fila{margin-top:12px}
+.resu>:first-child{margin-top:0}.resu>:last-child{margin-bottom:0}
+.solv .fin:first-child{margin-top:0}
+.solv{margin-top:18px;padding-top:18px;border-top:2px dashed var(--linea)}
 .nada{border:2px dashed var(--linea);border-radius:12px;padding:16px 18px;background:var(--hoja)}
 .nada p:last-child{margin:0}
 

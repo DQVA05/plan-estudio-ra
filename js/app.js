@@ -84,19 +84,42 @@
     c.innerHTML = `<p class="texto${anima ? ' pinta' : ''}">${h + esc(texto.slice(p))}</p><div class="fila"><button type="button" class="bt lleno" id="d-mio">Pegar mi enunciado</button><button type="button" class="bt" id="d-otro">${propio ? 'Corregir el texto' : 'Probar con otro'}</button></div>`;
     $('#d-mio').addEventListener('click', () => edita(''));
     $('#d-otro').addEventListener('click', () => { if (propio) return edita(texto); nm = (nm + 1) % MUESTRAS.length; texto = MUESTRAS[nm]; muestra(true); });
-    pinta(r, $('#salida'), anima);
+    pinta(r, $('#salida'), anima, texto);
   };
   const edita = t => {
     const c = $('#enun');
     c.innerHTML = '<textarea id="d-txt" aria-label="Enunciado" placeholder="Pega o escribe aquí el enunciado, con sus incisos a), b), c)…" spellcheck="false"></textarea><div class="fila"><button type="button" class="bt lleno" id="d-va">¿Qué tema es?</button><button type="button" class="bt" id="d-no">Volver</button></div>';
     const a = $('#d-txt'), alto = () => { a.style.height = 'auto'; a.style.height = Math.max(a.scrollHeight, 160) + 'px'; }; a.value = t; alto(); a.focus({ preventScroll: true }); $('#salida').innerHTML = '';
-    let q; a.addEventListener('input', () => { alto(); clearTimeout(q); q = setTimeout(() => { if (a.isConnected && a.value.trim().length > 12) pinta(RA.detectar(a.value), $('#salida')); }, 500); });
+    let q; a.addEventListener('input', () => { alto(); clearTimeout(q); q = setTimeout(() => { if (a.isConnected && a.value.trim().length > 12) pinta(RA.detectar(a.value), $('#salida'), false, a.value); }, 500); });
     $('#d-va').addEventListener('click', () => { if (!a.value.trim()) { a.focus(); return; } texto = a.value.trim(); propio = true; muestra(true); });
     $('#d-no').addEventListener('click', () => { propio = false; texto = MUESTRAS[nm]; muestra(); });
   };
   const NADA = '<div class="nada"><p><b>No encontré palabras que lo delaten.</b> Copia el enunciado con la pregunta completa, porque la pista casi siempre está en lo que piden.</p><p>También puedes tocar abajo las palabras que ves o buscar en <a href="#chivos">los chivos</a>.</p></div>';
-  const pinta = (r, s, anima) => {
-    s.innerHTML = ''; let abiertos = 0; const con = r.partes.filter(x => x.r.length);
+  // lo que leyó, a la vista, y la solución cuando se pide. «primera» lleva el aviso de comparar con el enunciado
+  const junta = (L, y) => L.length > 1 ? L.slice(0, -1).join(', ') + ` ${y} ` + L[L.length - 1] : L.join('');
+  const resuelve = (l, primera) => {
+    if (!l || !(l.sol || l.falta.length || l.nota)) return null;
+    const c = RA.CHIVOS[l.id], e = crea(`<div class="resu c${c.t}"></div>`), calc = l.calc || c.calc, dato = ([a, b]) => `<span class="dato"><i>${g(a)}</i>${b === '' ? '' : ' ' + g(String(b))}</span>`;
+    const alaCalc = (b, huecos) => b.addEventListener('click', () => { RA.ponCalc(calc, l.v || {}, huecos); location.hash = 'calc-' + calc; });
+    if (l.leido.length) e.append(crea(`<p class="leyo"><b>${l.palabra ? 'Parto de' : primera && l.sol ? 'Esto leí. Compáralo con tu enunciado:' : 'Leí'}</b>${l.leido.map(dato).join('')}</p>`));
+    if (!l.sol) {
+      e.append(crea(`<p>${l.nota ? g(l.nota) : `Para resolverlo falta ${g(junta(l.falta, 'y'))}.`}</p>`));
+      if (calc) { const b = crea(`<button type="button" class="bt mini">${l.nota ? 'Abrir la calculadora' : 'Escribir lo que falta'}</button>`), f = crea('<div class="fila"></div>'); alaCalc(b, !l.nota); f.append(b); e.append(f); }
+      return e;
+    }
+    if (l.supuse.length) e.append(crea(`<p class="supu"><b>Esto lo puse yo:</b> ${g(l.supuse.map(x => cap(x) + '.').join(' '))}</p>`));
+    if (l.sobran.length && l.sobran.length < 5) e.append(crea(`<p class="supu"><b>No usé</b> ${g(junta(l.sobran, 'ni'))}. Comprueba que no haga${l.sobran.length > 1 ? 'n' : ''} falta.</p>`));
+    const ver = l.palabra ? 'Ver qué contestar' : 'Resolverlo paso a paso', cierra = l.palabra ? 'Esconder la respuesta' : 'Esconder los pasos';
+    e.append(crea(`<div class="fila"><button type="button" class="bt lleno ya" aria-expanded="false">${ver}</button>${l.calc ? '<button type="button" class="bt mini otro">Cambiar un número</button>' : ''}</div>`), crea('<div class="solv" hidden></div>'));
+    const ya = $('.ya', e), so = $('.solv', e);
+    ya.addEventListener('click', () => { const si = so.hidden; if (si && !so.firstChild) so.innerHTML = RA.pasos(l.sol); so.hidden = !si; ya.setAttribute('aria-expanded', si); ya.textContent = si ? cierra : ver; });
+    if (l.calc) alaCalc($('.otro', e));
+    return e;
+  };
+  const pinta = (r, s, anima, enun) => {
+    s.innerHTML = ''; let lec = []; if (enun) try { lec = RA.leer(enun, r); } catch (e) { lec = []; }
+    // con un enunciado suyo que se puede resolver, los chivos van cerrados: así caben juntos el tema, lo que leyó y la solución
+    let abiertos = enun && !MUESTRAS.includes(enun) && lec.some(l => l.sol) ? 1 : 0, primera = true; const con = r.partes.filter(x => x.r.length);
     if (!con.length) { s.innerHTML = NADA; return; }
     r.partes.forEach((x, i) => {
       const d = crea('<div class="inciso"></div>'), corto = x.txt.length > 150 ? x.txt.slice(0, 150).replace(/\s\S*$/, '') + '…' : x.txt;
@@ -104,8 +127,9 @@
       if (!x.r.length) { d.append(crea('<div class="nada"><p>En este inciso no hay palabras que lo delaten. Mira si es un cálculo que sale del inciso anterior.</p></div>')); s.append(d); return; }
       const id = x.r[0][0]; d.append(RA.chivo(id, !abiertos++ && (anima ? 2 : 1)));
       const otros = x.r.slice(1).filter(o => o[1] >= Math.min(4, x.r[0][1]) && o[1] >= x.r[0][1] * .55).slice(0, 2);
-      const del = x.sigue ? 'Es lo mismo del inciso anterior, con otro dato.' : x.pal.length ? 'Lo delata: ' + x.pal.slice(0, 5).map(p => `<mark style="--m:var(--t${RA.CHIVOS[id].t})">${esc(p.trim())}</mark>`).join(' ') : '';
+      const l = lec[i] || {}, del = x.sigue ? l.palabra ? '' : l.sol ? 'Es lo mismo del inciso anterior, con otro dato.' : 'Sigue con lo del inciso anterior.' : x.pal.length ? 'Lo delata: ' + x.pal.slice(0, 5).map(p => `<mark style="--m:var(--t${RA.CHIVOS[id].t})">${esc(p.trim())}</mark>`).join(' ') : '';
       if (del || otros.length) d.append(crea(`<p class="delata">${del}${otros.length ? ` <span class="otros">Mira también: ${otros.map(o => `<a href="#chivo-${o[0]}">${o[0]} ${esc(RA.CHIVOS[o[0]].n)}</a>`).join('')}</span>` : ''}</p>`));
+      const z = resuelve(lec[i], primera); if (z) { d.append(z); if (l.sol && !l.palabra) primera = false; }
       s.append(d);
     });
   };

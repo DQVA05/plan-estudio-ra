@@ -4,7 +4,7 @@ Página para estudiar Razonamiento Aproximado: https://dqva05.github.io/plan-est
 
 | Parte | Qué hace |
 |---|---|
-| Detector | Pegas un enunciado, marca las palabras que lo delatan y dice qué tipo de problema es cada inciso |
+| Detector | Pegas un enunciado, marca las palabras que lo delatan, dice qué tipo de problema es cada inciso y, si trae los números, lo resuelve paso a paso |
 | Chivos | 43, uno por tipo de problema: cómo reconocerlo, fórmula, qué escribir, el error típico y un truco. Se pueden imprimir |
 | Practicar | 27 ejercicios con pistas de una en una, «Adivina el tema» y un examen sorpresa con reloj |
 | Calculadora | 17 cálculos con los pasos escritos como en la prueba |
@@ -19,6 +19,7 @@ Funciona sin internet después de abrirla una vez. En el iPad: Compartir, «Agre
 - Los títulos del plan son también las direcciones de sus secciones. Si cambias un título, cambia su enlace.
 - Los chivos están en `js/chivos.js`, los ejercicios en `js/ejercicios.js` y el juego en `js/adivina.js`. Son texto; arriba de cada archivo se explica el formato.
 - El detector (`js/detector.js`) busca frases. Para que reconozca una nueva, agrégala a su lista, sin tildes.
+- El lector (`js/lector.js`) saca los números del enunciado y los pone en la calculadora que toca. Siempre enseña lo que leyó y lo que supuso; si falta un dato, lo dice y no resuelve.
 - Los colores y la letra están al principio de `css/estilo.css`.
 - `sw.js` guarda la página para usarla sin internet. Si agregas un archivo, ponlo en su lista.
 
