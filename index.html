@@ -2,121 +2,56 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan de estudio RA</title>
-<meta name="claude:search" content="Plan de estudio para un examen de Razonamiento Aproximado: estadística descriptiva, probabilidad, redes bayesianas, intervalos de confianza, pruebas de hipótesis y lógica difusa. Guía de repaso larga con cronograma por bloques, técnicas de memoria, tipos de problema resueltos paso a paso con fórmulas bien compuestas, figuras de curvas, redes y conjuntos difusos, y tarjetas de repaso que se voltean. Parecida a un apunte universitario con flashcards.">
-<meta name="description" content="Plan de estudio de Razonamiento Aproximado: todos los tipos de problema resueltos, técnicas de memoria y tarjetas de repaso.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ed);--em:#00a86b;--emk:light-dark(#00a86b,#0f8a5c);--em2:light-dark(#007a4d,#5fd3a2);--pk:light-dark(#ffd6e0,#3a1c28);--pk2:light-dark(#f58aa6,#c4607c);--soft:light-dark(#eef8f3,#0a2219);--line:light-dark(#d5e3dc,#1c3a2c);--mut:light-dark(#3f4c46,#a7bbb1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-header>div{padding:clamp(24px,4vw,56px) max(4vw,16px)}
-.hl{background:var(--emk);color:#04140d}
-.hr{background:var(--pk)}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 18px}
-.hl p{margin:0 0 12px;max-width:34em;font-size:17px}
-.hl .note{font-size:14px;opacity:.85}
-.hr h2{font-size:20px;margin:0 0 14px;font-weight:800}
-.tl{display:flex;gap:3px;height:46px;margin:0 0 14px}
-.seg{display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;border-radius:6px;color:#04140d}
-.s1{background:var(--em)}.s0{background:var(--em2);color:light-dark(#fff,#04140d)}
-.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;padding:6px 0;min-height:44px;border-bottom:1px solid light-dark(#f3b6c6,#55303d)}
-.row .n{font-weight:800;color:var(--em2)}.nm{font-weight:600;line-height:1.25}.nm small{font-weight:400;color:var(--mut)}
-.tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px}
-.rep{margin:12px 0 0;font-size:15px}
-.row:focus-visible,.seg:focus-visible,nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
-nav a{flex:none;text-decoration:none;padding:9px 12px;border-radius:8px;background:var(--soft);font-weight:600;font-size:15px}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:2}body{font-size:18px;line-height:1.65}table{font-size:16px}}
-@media(min-width:1200px){.layout{display:grid;grid-template-columns:15rem minmax(0,1fr)}nav{flex-direction:column;align-self:start;height:100vh;overflow-y:auto;padding:28px 12px;gap:2px;border-bottom:0;border-right:1px solid var(--line)}nav a{background:none;padding:9px 12px;font-size:15px}nav a.on{background:var(--soft);color:var(--em2)}}
-main{display:grid;grid-template-columns:minmax(0,1fr) min(42rem,100%) minmax(0,1fr)}
-main>*{grid-column:2}
-main>.scroll.wide,main>.fig:has(.panels){grid-column:1/-1;width:100%;max-width:60rem;justify-self:center}
-main h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800;margin:56px 0 16px;padding-top:12px;border-top:6px solid var(--em)}
-main>h2:first-child{margin-top:0}
-main h3{font-size:21px;line-height:1.25;margin:36px 0 10px;font-weight:800}
-main h4{font-size:18px;margin:24px 0 8px}
-main hr{display:none}
-blockquote{margin:16px 0;padding:12px 16px;background:var(--soft);border-radius:10px}
-blockquote p{margin:6px 0}
-.scroll{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top;hyphens:auto;overflow-wrap:break-word}
-th{background:var(--soft);font-weight:800}
-code{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--soft);padding:14px;border-radius:10px;margin:6px 0 16px;font-size:14px;line-height:1.45}
-.math{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 36px;overflow-x:auto;overflow-y:hidden;margin:14px 0;padding:6px 14px;background:var(--soft);border-radius:10px}
-.math .katex-display{margin:6px 0}
-.katex{font-size:1.08em}
-li{margin:3px 0}
-input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;accent-color:var(--em)}
-.fig{margin:20px 0}.fig .scroll{margin:0}
-.pic{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto;font-family:"Schibsted Grotesk",system-ui,sans-serif}
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px 14px;max-width:760px;margin-inline:auto}.panels .pic{max-width:none}
-.pic text{fill:currentColor}.pic .tb{font-weight:700}.pic .mu{fill:var(--mut)}
-.pic .cv{fill:none;stroke:var(--em2);stroke-width:2.5}.pic .cv2{fill:none;stroke:var(--pk2);stroke-width:2.5}
-.pic .dsh{fill:none;stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 4}
-.pic .sh{fill:var(--em);opacity:.35}.pic .ax{stroke:var(--mut);stroke-width:1.3}
-.pic .br{stroke:var(--pk2);stroke-width:2.5}.pic .fa{fill:var(--em2)}
-.pic .ed{stroke:var(--mut);stroke-width:1.8;fill:none}
-.pic .nd{fill:var(--soft);stroke:var(--line);stroke-width:1.5}.pic .mb{fill:var(--pk);stroke:var(--pk2);stroke-width:2}
-.pic .q{fill:var(--em);stroke:var(--em2);stroke-width:2}.pic .lf{fill:var(--pk);stroke:var(--pk2);stroke-width:2}
-.pic .gh{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4}
-figcaption{font-size:14px;color:var(--mut);margin-top:8px}
-.tree ul{list-style:none;margin:6px 0 0 12px;padding:0 0 0 18px;border-left:2px solid var(--em)}
-.tree li{margin:10px 0;position:relative}
-.tree li::before{content:"";position:absolute;left:-18px;top:17px;width:14px;border-top:2px solid var(--em)}
-.tree .q{display:inline-block;padding:6px 11px;border-radius:8px;background:var(--soft);font-weight:700;border:1px solid var(--line)}
-.tree .leaf{display:inline-block;padding:6px 11px;border-radius:8px;background:var(--pk);font-weight:600}
-.tree .br{display:inline-block;min-width:2.4em;font-size:14px;font-weight:800;color:var(--em2);margin-right:6px}
-.deck{border:2px solid var(--em);border-radius:14px;padding:16px;margin:18px 0}
-.dk-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
-.card{min-height:180px;border-radius:12px;background:var(--soft);padding:18px;display:grid;align-content:center;gap:14px}
-.dk-q{font-size:19px;font-weight:700}
-.dk-a{font-size:17px;border-top:2px dashed var(--line);padding-top:12px}
-.dk-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.deck button{font:600 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.deck button.pri{background:var(--em);border-color:var(--em);color:#04140d}
-.deck button.ok{background:light-dark(#d8f5e8,#103a28)}.deck button.no{background:var(--pk)}
-details{margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-#raw{white-space:pre-wrap}
-@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}.math{padding:6px 8px;gap:0 24px}.tree ul{margin-left:6px;padding-left:12px}.tree li::before{left:-12px;width:9px}.deck{padding:12px}.card{padding:14px}.dk-q{font-size:18px}main h3{font-size:20px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.card{transition:background .2s}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El chivo de Razonamiento Aproximado</title>
+<meta name="description" content="Para estudiar Razonamiento Aproximado: pega un enunciado y te dice qué tema es, chivos con fórmula y pasos, ejercicios con pistas, calculadoras y el plan completo.">
+<meta name="claude:search" content="Plan de estudio para un examen de Razonamiento Aproximado: estadística descriptiva, probabilidad, redes bayesianas, intervalos de confianza, pruebas de hipótesis y lógica difusa. Detector de tema, chivos por tipo de problema, ejercicios con pistas, calculadoras paso a paso, tarjetas de repaso y el plan completo con figuras.">
+<meta name="theme-color" content="#eef3fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b35" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chivo RA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/estilo.css">
+<script>try{var l=localStorage.getItem('ra-luz');if(l)document.documentElement.dataset.luz=l}catch(e){}</script>
 </head>
 <body>
-<header>
-<div class="hl">
-<h1>Plan de estudio · Razonamiento Aproximado</h1>
-<p><strong>El examen es a libro abierto y sin R.</strong> Cada valor se saca a mano o de las tablas del Walpole (A.3 normal, A.4 t, A.5 χ², A.6 F, A.16 y A.17). Llévalo con esas páginas marcadas.</p>
-<p>Estudia los bloques en este orden, de lo que más sale a lo que menos. Cierra con dos repasos cortos: son los que fijan la memoria.</p>
-<p class="note">Hecho a partir de la colección de ejercicios 19-20, las clases prácticas resueltas, los 5 exámenes reales, la guía, los resúmenes y los libros (Walpole, Díez, Russell-Norvig).</p>
-</div>
-<div class="hr">
-<h2>Cronograma de hoy · 5 h 15 min</h2>
-<div class="tl" aria-hidden="true"><a class="seg s1" href="#5-tema-4--inferencia-estadística" style="flex:90" title="Intervalos y pruebas de hipótesis">1</a><a class="seg s0" href="#3-tema-2--probabilidad-clásica-y-distribuciones" style="flex:60" title="Probabilidad, Bayes y distribuciones">2</a><a class="seg s1" href="#4-tema-3--inferencia-bayesiana-y-redes-bayesianas" style="flex:45" title="Redes bayesianas">3</a><a class="seg s0" href="#6-tema-5--lógica-difusa" style="flex:45" title="Lógica difusa">4</a><a class="seg s1" href="#2-tema-1--estadística-descriptiva" style="flex:30" title="Estadística descriptiva">5</a><a class="seg s0" href="#7-exámenes-reales-resueltos" style="flex:30" title="Simulacro: 3ra convocatoria">6</a><a class="seg s1" href="#9-hoja-de-fórmulas-valores-críticos-y-lista-de-control" style="flex:15" title="Hoja de fórmulas">7</a></div>
-<a class="row" href="#5-tema-4--inferencia-estadística"><span class="n">1</span><span class="nm">Intervalos y pruebas de hipótesis <small>§5</small></span><span class="tm">0:00–1:30</span></a><a class="row" href="#3-tema-2--probabilidad-clásica-y-distribuciones"><span class="n">2</span><span class="nm">Probabilidad, Bayes y distribuciones <small>§3</small></span><span class="tm">1:30–2:30</span></a><a class="row" href="#4-tema-3--inferencia-bayesiana-y-redes-bayesianas"><span class="n">3</span><span class="nm">Redes bayesianas <small>§4</small></span><span class="tm">2:30–3:15</span></a><a class="row" href="#6-tema-5--lógica-difusa"><span class="n">4</span><span class="nm">Lógica difusa <small>§6</small></span><span class="tm">3:15–4:00</span></a><a class="row" href="#2-tema-1--estadística-descriptiva"><span class="n">5</span><span class="nm">Estadística descriptiva <small>§2</small></span><span class="tm">4:00–4:30</span></a><a class="row" href="#7-exámenes-reales-resueltos"><span class="n">6</span><span class="nm">Simulacro: 3ra convocatoria <small>§7</small></span><span class="tm">4:30–5:00</span></a><a class="row" href="#9-hoja-de-fórmulas-valores-críticos-y-lista-de-control"><span class="n">7</span><span class="nm">Hoja de fórmulas <small>§9</small></span><span class="tm">5:00–5:15</span></a>
-<p class="rep"><strong>Repasos:</strong> antes de dormir, 10 min de tarjetas (§11). Al despertar, 15 min con la hoja de fórmulas y las tarjetas que fallaste.</p>
-</div>
+<a class="salto" href="#detector">Ir al contenido</a>
+<header class="tapa">
+<a class="marca" href="#detector">El chivo de RA</a>
+<nav class="pest" aria-label="Partes de la página">
+<a href="#detector"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Detector</a>
+<a href="#chivos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 4.5-2 4.5 2 4.5-2L21 6v13l-4.5-2-4.5 2-4.5-2L3 19zM7.5 4v13M12 6v13M16.5 4v13"/></svg>Chivos</a>
+<a href="#practicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></svg>Practicar</a>
+<a href="#calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12.5h.01M12 12.5h.01M15.5 12.5h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>Calcular</a>
+<a href="#tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></svg>Tarjetas</a>
+<a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></svg>Plan</a>
+</nav>
+<button id="luz" type="button" aria-label="Cambiar entre día y noche"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 </header>
-<div class="layout">
-<nav aria-label="Secciones"><a href="#0-cómo-usar-este-plan-y-cronograma">Cronograma</a><a href="#03-técnicas-de-memoria-cómo-estudiar-para-que-se-quede">Memoria</a><a href="#1-antes-de-empezar">Antes de empezar</a><a href="#2-tema-1--estadística-descriptiva">Descriptiva</a><a href="#3-tema-2--probabilidad-clásica-y-distribuciones">Probabilidad</a><a href="#4-tema-3--inferencia-bayesiana-y-redes-bayesianas">Bayes</a><a href="#5-tema-4--inferencia-estadística">Inferencia</a><a href="#6-tema-5--lógica-difusa">Difusa</a><a href="#7-exámenes-reales-resueltos">Exámenes</a><a href="#8-erratas-del-material">Erratas</a><a href="#9-hoja-de-fórmulas-valores-críticos-y-lista-de-control">Fórmulas</a><a href="#10-fuentes-y-cobertura">Fuentes</a><a href="#11-tarjetas-de-repaso">Tarjetas</a></nav>
-<main class="band" id="doc"><p>Cargando el plan…</p></main>
+<main>
+<section class="vista" id="v-detector" hidden>
+<div class="inicio">
+<div>
+<div class="cab"><h1>El chivo de Razonamiento Aproximado</h1><p>La prueba es a libro abierto y en papel: llevar chivos está permitido. Pega un enunciado y mira qué tema es, qué fórmula va y qué tienes que escribir.</p></div>
+<div class="enun" id="enun"></div>
+<details class="palabras"><summary>¿Lo tienes en papel? Toca las palabras que ves</summary><div class="toca" id="toca"></div></details>
+<div class="salida angosto" id="salida" aria-live="polite"></div>
 </div>
-<footer class="band">Plan de estudio de Razonamiento Aproximado. Los números se verificaron con cálculos exactos y coinciden con las tablas del Walpole.</footer>
+<aside class="nota" id="ruta"></aside>
+</div>
+<div class="abajo"><section><h2>Lo que ya dominas</h2><div class="avance" id="avance"></div></section><section><h2>Para llevar a la prueba</h2><ul class="lleva" id="lleva"></ul></section></div>
+</section>
+<section class="vista" id="v-chivos" hidden></section>
+<section class="vista" id="v-practicar" hidden></section>
+<section class="vista" id="v-calculadora" hidden></section>
+<section class="vista" id="v-tarjetas" hidden></section>
+<section class="vista" id="v-plan" hidden></section>
+</main>
+<footer class="pie"><p id="sin-red"></p><p>Hecho a partir de la colección de ejercicios 19-20, las clases prácticas resueltas, los 5 exámenes reales, la guía, los resúmenes y los libros (Walpole, Díez, Russell-Norvig). Los números se comprobaron con cálculos exactos y coinciden con las tablas del Walpole.</p></footer>
+<noscript><p style="padding:20px">Para ver esta página hace falta activar JavaScript en el navegador.</p></noscript>
 <script type="text/markdown" id="md">
 ## 0. Cómo usar este plan y cronograma
 
@@ -2107,111 +2042,14 @@ Coincide con el orden de prioridad del cronograma.
 ¡Mucha suerte mañana!
 
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script>
-{
-  const doc = document.getElementById('doc');
-  const src = document.getElementById('md').textContent;
-  const slug = t => t.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
-  const tex = (t, d) => window.katex ? katex.renderToString(t, { displayMode: d, throwOnError: false }) : '<code>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</code>';
-  if (window.marked) {
-    const math = [];
-    const keep = (t, d) => { math.push([t, d]); return 'KTXM' + (math.length - 1) + 'KTXM'; };
-    const pre = src.replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => '\n\n' + keep(t, true) + '\n\n')
-                   .replace(/\$([^$\n]+?)\$/g, (m, t) => keep(t, false));
-    doc.innerHTML = marked.parse(pre, { gfm: true })
-      .replace(/<p>KTXM(\d+)KTXM<\/p>/g, (m, i) => '<div class="math">' + math[i][0].split(/\\q?quad(?![a-zA-Z])/).map(s => s.trim()).filter(Boolean).map(s => tex(s, true)).join('') + '</div>')
-      .replace(/KTXM(\d+)KTXM/g, (m, i) => tex(math[i][0], math[i][1]));
-    for (const h of doc.querySelectorAll('h2,h3')) h.id = slug(h.textContent);
-    for (const t of doc.querySelectorAll('table')) {
-      const w = document.createElement('div');
-      w.className = 'scroll';
-      t.replaceWith(w);
-      w.append(t);
-      const cells = [...t.querySelectorAll('td')].map(c => c.textContent.trim());
-      const num = cells.filter(c => /^[-−\d.,;()\s%·/×…≈]+$/.test(c) || c === '').length;
-      const nc = t.rows[0].cells.length, avg = cells.join('').length / Math.max(cells.length, 1);
-      if (num < cells.length / 2 && (nc >= 4 || (nc === 3 && avg > 22))) t.classList.add('stack');
-      if (nc >= 5) w.classList.add('wide');
-    }
-    deck();
-    const links = new Map([...document.querySelectorAll('nav a')].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
-    const spy = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { for (const a of links.values()) a.classList.remove('on'); links.get(e.target.id)?.classList.add('on'); } }, { rootMargin: '0px 0px -75% 0px' });
-    for (const h of doc.querySelectorAll('h2, h3[id^="03-"]')) if (links.has(h.id)) spy.observe(h);
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  } else {
-    doc.innerHTML = '';
-    const p = document.createElement('pre');
-    p.id = 'raw';
-    p.textContent = src;
-    doc.append(p);
-  }
-
-  function deck() {
-    const h = document.getElementById('11-tarjetas-de-repaso');
-    let box = h;
-    while (box && !(box.classList.contains('scroll') && box.querySelector('table'))) box = box.nextElementSibling;
-    if (!box) return;
-    const cards = [...box.querySelector('table').rows].slice(1).map(r => [r.cells[0].innerHTML, r.cells[1].innerHTML]);
-    const KEY = 'ra-tarjetas-v1';
-    let st = { ok: [], no: [] };
-    try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-    const hot = window.claude?.hot;
-    let order = cards.map((c, i) => i), i = 0;
-    const el = document.createElement('div');
-    el.className = 'deck';
-    el.innerHTML = '<div class="dk-top"><span id="dk-n"></span><span id="dk-s"></span></div>' +
-      '<div class="card"><div class="dk-q" id="dk-q"></div><div class="dk-a" id="dk-a" hidden></div></div>' +
-      '<div class="dk-b"><button class="pri" id="dk-show" type="button">Mostrar respuesta</button>' +
-      '<button class="ok" id="dk-ok" type="button">La sabía</button><button class="no" id="dk-no" type="button">Repasar</button></div>' +
-      '<div class="dk-b"><button id="dk-prev" type="button">Anterior</button><button id="dk-mix" type="button">Barajar</button>' +
-      '<button id="dk-fail" type="button">Solo las que fallé</button><button id="dk-all" type="button">Todas</button><button id="dk-reset" type="button">Borrar marcas</button></div>';
-    box.before(el);
-    const det = document.createElement('details');
-    det.innerHTML = '<summary>Ver todas las tarjetas como lista</summary>';
-    box.replaceWith(det);
-    det.append(box);
-    const $ = id => document.getElementById(id);
-    const show = () => {
-      if (!order.length) order = cards.map((c, k) => k);
-      i = (i + order.length) % order.length;
-      const c = order[i];
-      $('dk-q').innerHTML = cards[c][0];
-      $('dk-a').innerHTML = cards[c][1];
-      $('dk-a').hidden = true;
-      $('dk-n').textContent = 'Tarjeta ' + (i + 1) + ' de ' + order.length;
-      $('dk-s').textContent = 'Sabidas: ' + st.ok.length + ' · Por repasar: ' + st.no.length;
-      hot?.snapshot?.(() => ({ order, i }));
-    };
-    const mark = good => {
-      const c = order[i];
-      st.ok = st.ok.filter(x => x !== c);
-      st.no = st.no.filter(x => x !== c);
-      (good ? st.ok : st.no).push(c);
-      save();
-      i++;
-      show();
-    };
-    $('dk-show').addEventListener('click', () => { $('dk-a').hidden = false; });
-    $('dk-ok').addEventListener('click', () => mark(true));
-    $('dk-no').addEventListener('click', () => mark(false));
-    $('dk-prev').addEventListener('click', () => { i--; show(); });
-    $('dk-mix').addEventListener('click', () => {
-      for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
-      i = 0; show();
-    });
-    $('dk-fail').addEventListener('click', () => { if (st.no.length) { order = [...st.no]; i = 0; show(); } });
-    $('dk-all').addEventListener('click', () => { order = cards.map((c, k) => k); i = 0; show(); });
-    $('dk-reset').addEventListener('click', () => { st = { ok: [], no: [] }; save(); show(); });
-    const start = d => {
-      if (Array.isArray(d?.order) && d.order.every(x => x < cards.length)) { order = d.order; i = d.i | 0; }
-      show();
-    };
-    hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
-  }
-}
-</script>
+<script defer src="lib/marked.min.js"></script>
+<script defer src="lib/katex/katex.min.js"></script>
+<script defer src="js/chivos.js"></script>
+<script defer src="js/ejercicios.js"></script>
+<script defer src="js/adivina.js"></script>
+<script defer src="js/detector.js"></script>
+<script defer src="js/calculadora.js"></script>
+<script defer src="js/practica.js"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>

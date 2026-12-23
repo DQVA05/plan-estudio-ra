@@ -1,5 +1,27 @@
-# Plan de estudio · Razonamiento Aproximado
+# El chivo de Razonamiento Aproximado
 
-Guía de repaso para el examen a libro abierto: todos los tipos de problema resueltos paso a paso, técnicas de memoria y tarjetas de repaso.
+Página para estudiar Razonamiento Aproximado: https://dqva05.github.io/plan-estudio-ra/
 
-Página: https://dqva05.github.io/plan-estudio-ra/
+| Parte | Qué hace |
+|---|---|
+| Detector | Pegas un enunciado, marca las palabras que lo delatan y dice qué tipo de problema es cada inciso |
+| Chivos | 43, uno por tipo de problema: cómo reconocerlo, fórmula, qué escribir, el error típico y un truco. Se pueden imprimir |
+| Practicar | 27 ejercicios con pistas de una en una, «Adivina el tema» y un examen sorpresa con reloj |
+| Calculadora | 17 cálculos con los pasos escritos como en la prueba |
+| Tarjetas | Las tarjetas de repaso de la sección 11 del plan |
+| Plan | El plan completo, con índice y soluciones que se tapan y destapan |
+
+Funciona sin internet después de abrirla una vez. En el iPad: Compartir, «Agregar a pantalla de inicio».
+
+## Dónde se cambia cada cosa
+
+- El texto del plan está en `index.html`, dentro de `<script type="text/markdown" id="md">`. Es Markdown con fórmulas entre `$` y `$$`. No pegues dos fórmulas seguidas (`$a$$b$`): deja un espacio.
+- Los títulos del plan son también las direcciones de sus secciones. Si cambias un título, cambia su enlace.
+- Los chivos están en `js/chivos.js`, los ejercicios en `js/ejercicios.js` y el juego en `js/adivina.js`. Son texto; arriba de cada archivo se explica el formato.
+- El detector (`js/detector.js`) busca frases. Para que reconozca una nueva, agrégala a su lista, sin tildes.
+- Los colores y la letra están al principio de `css/estilo.css`.
+- `sw.js` guarda la página para usarla sin internet. Si agregas un archivo, ponlo en su lista.
+
+Lo que marcas (ejercicios, tarjetas, ruta) se guarda solo en tu navegador.
+
+Librerías incluidas en `lib/`: marked 12.0.2, KaTeX 0.16.9 y las letras Commissioner y Shantell Sans, con sus licencias.
