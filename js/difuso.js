@@ -3,6 +3,8 @@
 // valor puntual):          temperatura = 28
 //                          fría 0 0 10 20
 //                          templada 10 20 25 35
+// Si el enunciado ya da los grados, se escribe el grado en vez de los cuatro números:   espera
+//                                                                                       poca 0,3
 // Las reglas van una por renglón («si seca y fría, medio») o como tabla de doble entrada.
 {
   const { num, N, n, P } = RA.nums, C = RA.CALC, err = m => { throw { msg: m }; };
@@ -26,11 +28,12 @@
     for (const l of L) {
       const [e, q] = parte(l); if (!e) err(`En ${v.nombre}, al renglón «${l}» le falta el nombre de la etiqueta.`);
       if (q.some(z => isNaN(z))) err(`En «${e}» hay algo que no es un número.`);
-      if (q.length === 1 && sinValor) { v.et.push({ n: e, p: q[0] }); continue; }
-      const t = q.length === 3 ? [q[0], q[1], q[1], q[2]] : q; if (t.length !== 4) err(q.length ? `«${e}» lleva cuatro números, A B C D, o tres si es un triángulo.` : `Faltan los cuatro números de «${e}»: míralos en la figura.`);
+      if (q.length === 1 && sinValor) { v.et.push({ n: e, p: q[0] }); continue; } if (q.length === 1 && v.x === undefined && q[0] >= 0 && q[0] <= 1) { v.et.push({ n: e, g: q[0], dado: 1 }); continue; }
+      const t = q.length === 3 ? [q[0], q[1], q[1], q[2]] : q; if (t.length !== 4) err(q.length ? `«${e}» lleva cuatro números, A B C D, o tres si es un triángulo.${sinValor ? '' : ' Si ya te dan el grado, escribe solo ese número, entre 0 y 1.'}` : `Faltan los cuatro números de «${e}»: míralos en la figura.`);
       if (t[0] > t[1] || t[1] > t[2] || t[2] > t[3]) err(`Los números de «${e}» van de menor a mayor: A, B, C, D.`); v.et.push({ n: e, t });
     }
     if (!v.et.length) err(`Escribe las etiquetas de ${v.nombre}, una por renglón, con sus números.`);
+    if (v.et.some(e => e.dado)) { if (!v.et.every(e => e.dado)) err(`En ${v.nombre}, o todas las etiquetas llevan su grado o todas llevan sus cuatro números.`); v.dado = 1; v.lo = 0; v.hi = 1; return v; }
     const F = v.et.flatMap(e => e.t || [e.p]).filter(isFinite), T = v.x === undefined ? F : [...F, v.x]; v.lo = Math.min(...F); v.hi = Math.max(...F); if (v.et.some(e => e.t && !e.t.every(isFinite))) { const w = (Math.max(...T) - Math.min(...T)) * .15 || 1; v.lo = Math.min(...T) - w; v.hi = Math.max(...T) + w; for (const e of v.et) if (e.t) e.t = e.t.map(z => z === -Infinity ? v.lo : z === Infinity ? v.hi : z); }
     return v;
   };
@@ -84,7 +87,7 @@
 
   /* ---------- Calcular ---------- */
   const grado = t => t.et ? t.et.g : t.op === 'no' ? 1 - grado(t.a) : t.op === 'y' ? Math.min(grado(t.a), grado(t.b)) : Math.max(grado(t.a), grado(t.b));
-  const grados = V => { for (const v of V) for (const e of v.et) e.g = mu(e.t, v.x); };
+  const grados = V => { for (const v of V) if (!v.dado) for (const e of v.et) e.g = mu(e.t, v.x); };
   const fija = t => { if (t.et) t.et.g = t.et.e.g; else { fija(t.a); if (t.b) fija(t.b); } };
   const dice = (t, sub) => t.et ? `${t.et.e.n} (${N(t.et.g)})` : t.op === 'no' ? `no ${dice(t.a, 1)}` : (s => sub && t.op === 'o' || sub === 'o' ? `(${s})` : s)(`${dice(t.a, t.op === 'y')} ${t.op} ${dice(t.b, t.op === 'y')}`);
   // los trapecios de una entrada, con el dato marcado
@@ -95,16 +98,17 @@
     return `<svg class="curva" viewBox="0 0 ${W} 146" role="img" aria-label="${v.nombre}: ${act.map(e => e.n + ' ' + N(e.g)).join(', ')}">${v.et.map(e => `<path d="M${X(e.t[0]).toFixed(1)} ${y0}L${X(e.t[1]).toFixed(1)} ${Y(1)}L${X(e.t[2]).toFixed(1)} ${Y(1)}L${X(e.t[3]).toFixed(1)} ${y0}" fill="var(--c)" fill-opacity="${e.g > 0 ? .5 : 0}" stroke="var(--tinta)" stroke-width="${e.g > 0 ? 2.2 : 1.3}"${e.g > 0 ? '' : ' stroke-dasharray="4 4"'}/><text x="${((X(e.t[1]) + X(e.t[2])) / 2).toFixed(1)}" y="26" text-anchor="middle">${e.n}</text>`).join('')}<path d="M16 ${y0}H${W - 6}" stroke="var(--tinta)" stroke-width="1.6"/><path d="M${X(v.x).toFixed(1)} ${y0 + 5}V34" stroke="var(--azul)" stroke-width="2.6"/>${puntos.map(p => { const y = Math.max(p.y + 4, ult + 15); ult = y; const der = X(v.x) < W - 70; return `<circle cx="${X(v.x).toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--azul)"/><text x="${(X(v.x) + (der ? 9 : -9)).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${der ? 'start' : 'end'}" style="fill:var(--azul)">${N(p.g)}</text>`; }).join('')}${marcas.filter(x => x !== v.x).map(x => `<text x="${X(x).toFixed(1)}" y="${y0 + 18}" text-anchor="middle">${N(x)}</text>`).join('')}<text x="${X(v.x).toFixed(1)}" y="${y0 + 20}" text-anchor="middle" style="fill:var(--azul)">${N(v.x)}</text></svg>`;
   };
   const cuenta = (e, x) => { const [A, B, D, E] = e.t, p = z => z < 0 ? `(${n(z)})` : n(z); return x > A && x < B ? `\\mu_{${tx(e.n)}}=\\frac{${n(x)}-${p(A)}}{${n(B)}-${p(A)}}=${n(e.g)}` : x > D && x < E ? `\\mu_{${tx(e.n)}}=\\frac{${n(E)}-${p(x)}}{${n(E)}-${p(D)}}=${n(e.g)}` : ''; };
-  const fuzz = v => { const F = v.et.map(e => cuenta(e, v.x)).filter(Boolean), uno = v.et.filter(e => e.g === 1).map(e => e.n), cero = v.et.filter(e => e.g === 0).map(e => e.n); return P(`<b>${v.nombre} = ${N(v.x)}</b>${uno.length ? `. Cae en el techo de ${uno.join(' y ')}: grado 1` : ''}${cero.length ? `. Fuera de ${cero.join(' y ')}: grado 0` : ''}.`, F.join('\\qquad '), figura(v)); };
+  const fuzz = v => { if (v.dado) return P(`<b>${v.nombre}</b>: los grados ya vienen dados, así que no hay ninguna figura que leer. Empiezas por las reglas.`, v.et.map(e => `\\mu_{${tx(e.n)}}=${n(e.g)}`).join('\\qquad ')); const F = v.et.map(e => cuenta(e, v.x)).filter(Boolean), uno = v.et.filter(e => e.g === 1).map(e => e.n), cero = v.et.filter(e => e.g === 0).map(e => e.n); return P(`<b>${v.nombre} = ${N(v.x)}</b>${uno.length ? `. Cae en el techo de ${uno.join(' y ')}: grado 1` : ''}${cero.length ? `. Fuera de ${cero.join(' y ')}: grado 0` : ''}.`, F.join('\\qquad '), figura(v)); };
   const mayor = (S, x) => S.et.filter(e => e.t).map(e => [e.n, mu(e.t, x)]).sort((a, b) => b[1] - a[1])[0];
 
   C.sistema = { n: 'Sistema difuso completo', t: 5, pide: 'Esto leí en tu enunciado. Al lado de cada etiqueta van sus cuatro números A B C D, separados por espacios: míralos en la figura. Si la figura tiene más conjuntos, añade un renglón por cada uno.', campos: () => [
-    { k: 'e1', l: 'Entrada 1: su nombre y su valor. Debajo, cada etiqueta con A B C D', v: 'humedad = 35\nseca 0 0 20 40\nnormal 20 40 60 80\nhúmeda 60 80 100 100', largo: 1 }, { k: 'e2', l: 'Entrada 2, si la hay', v: 'temperatura = 28\nfría 0 0 10 20\ntemplada 10 20 25 35\ncaliente 25 35 40 40', largo: 1 },
+    { k: 'e1', l: 'Entrada 1: su nombre y su valor. Debajo, cada etiqueta con A B C D, o con su grado si ya te lo dan', v: 'humedad = 35\nseca 0 0 20 40\nnormal 20 40 60 80\nhúmeda 60 80 100 100', largo: 1 }, { k: 'e2', l: 'Entrada 2, si la hay', v: 'temperatura = 28\nfría 0 0 10 20\ntemplada 10 20 25 35\ncaliente 25 35 40 40', largo: 1 },
     { k: 's', l: 'Salida: su nombre y sus etiquetas', v: 'minutos\ncorto 0 0 10 20\nmedio 10 20 40 50\nlargo 40 50 60 60', largo: 1 }, { k: 'r', l: 'Reglas, una por renglón', v: 'si seca y fría, medio\nsi seca y templada, largo\nsi seca y caliente, largo\nsi normal y fría, corto\nsi normal y templada, medio\nsi normal y caliente, medio\nsi húmeda, corto', largo: 1 }, { k: 'pa', l: 'Paso para el centro de gravedad', v: '10' }, { k: 'x0', l: 'Primer x, si no es donde empieza la figura', v: '', ph: 'opcional' }],
   hace: v => {
-    const V = [variable(v.e1, 'la entrada 1'), variable(v.e2, 'la entrada 2')].filter(Boolean); if (!V.length) err('Escribe por lo menos una entrada con sus etiquetas.'); const soloForma = !String(v.r || '').trim() && V.every(x => x.x === undefined); if (soloForma) return { pasos: [P('El soporte va de A a D, donde el grado es mayor que 0. El núcleo va de B a C, donde vale 1.', '', tabla(['conjunto', 'soporte', 'núcleo'], V.flatMap(x => x.et.map(e => [e.n, `de ${N(e.t[0])} a ${N(e.t[3])}`, e.t[1] === e.t[2] ? N(e.t[1]) : `de ${N(e.t[1])} a ${N(e.t[2])}`]))))], fin: V.flatMap(x => x.et.map(e => `${e.n}: soporte de ${N(e.t[0])} a ${N(e.t[3])}, núcleo ${e.t[1] === e.t[2] ? 'en ' + N(e.t[1]) : `de ${N(e.t[1])} a ${N(e.t[2])}`}`)).join('. ') + '.', V };
-    for (const x of V) if (x.x === undefined || isNaN(x.x)) err(`Falta el valor de ${x.nombre}: escríbelo en el primer renglón, por ejemplo «${x.nombre} = 15».`);
+    const V = [variable(v.e1, 'la entrada 1'), variable(v.e2, 'la entrada 2')].filter(Boolean); if (!V.length) err('Escribe por lo menos una entrada con sus etiquetas.'); const soloForma = !String(v.r || '').trim() && V.every(x => x.x === undefined && !x.dado); if (soloForma) return { pasos: [P('El soporte va de A a D, donde el grado es mayor que 0. El núcleo va de B a C, donde vale 1.', '', tabla(['conjunto', 'soporte', 'núcleo'], V.flatMap(x => x.et.map(e => [e.n, `de ${N(e.t[0])} a ${N(e.t[3])}`, e.t[1] === e.t[2] ? N(e.t[1]) : `de ${N(e.t[1])} a ${N(e.t[2])}`]))))], fin: V.flatMap(x => x.et.map(e => `${e.n}: soporte de ${N(e.t[0])} a ${N(e.t[3])}, núcleo ${e.t[1] === e.t[2] ? 'en ' + N(e.t[1]) : `de ${N(e.t[1])} a ${N(e.t[2])}`}`)).join('. ') + '.', V };
+    for (const x of V) if (!x.dado && (x.x === undefined || isNaN(x.x))) err(`Falta el valor de ${x.nombre}: escríbelo en el primer renglón, por ejemplo «${x.nombre} = 15».`);
     grados(V); const S = String(v.s || '').trim() ? variable(v.s, 'la salida', 1) : null, R = reglas(v.r || '', V, S), pasos = V.map(fuzz), G = {};
+    if (!R.length && V.some(x => x.dado)) err('Con los grados ya dados solo faltan las reglas: escríbelas, una por renglón.');
     if (!R.length) { // solo piden soporte, núcleo y grados
       pasos.push(P('El soporte va de A a D, donde el grado es mayor que 0. El núcleo va de B a C, donde vale 1. La negación es 1 menos el grado.', '', tabla(['conjunto', 'soporte', 'núcleo', 'grado', 'negación'], V.flatMap(x => x.et.map(e => [e.n, `de ${N(e.t[0])} a ${N(e.t[3])}`, e.t[1] === e.t[2] ? N(e.t[1]) : `de ${N(e.t[1])} a ${N(e.t[2])}`, N(e.g), N(1 - e.g)])))));
       return { pasos, fin: V.map(x => `Con ${x.nombre} = ${N(x.x)}: ${x.et.map(e => `${e.n} ${N(e.g)}`).join('; ')}.`).join(' '), V };
@@ -147,7 +151,7 @@
   const sacaTrapecios = s => {
     const re = new RegExp(`([a-záéíóúñ][a-záéíóúñ]*(?:\\s(?!y\\b|e\\b|es\\b)[a-záéíóúñ]+)?)\\s*(?:=|:|es|son)?\\s*(?:trap\\w*\\.?|tri[aá]ng\\w*|tri)?\\s*[⟨<(\\[{]\\s*((?:(?:${NUM}|-?∞)\\s*[;,]?\\s*){3,4})[⟩>)\\]}]`, 'gi'), G = []; let m, fin = 0;
     while ((m = re.exec(s))) {
-      const q = numeros(m[2]); if (q.length < 3 || q.length > 4 || q.some(isNaN)) continue; const hueco = s.slice(fin, m.index), nuevo = !G.length || /[.:\n]/.test(hueco.replace(/^[\s,;.)⟩>\]]+/, x => /\n|\./.test(x) ? '\n' : '')); let e = m[1];
+      const q = numeros(m[2]); if (q.length < 3 || q.length > 4 || q.some(isNaN)) continue; const hueco = s.slice(fin, m.index), nuevo = !G.length || /(?:^|[^a-z])(?:entrada|salida|variable)[^a-z]/i.test(hueco) || /[.:\n]/.test(hueco.replace(/^[\s,;.)⟩>\]]+/, x => /\n|\./.test(x) ? '\n' : '')); let e = m[1];
       if (nuevo) { const antes = s.slice(Math.max(0, m.index - 90), m.index), h = antes.match(/([a-záéíóúñ]+(?: de(?:l| la)? [a-záéíóúñ]+)?)(?:\s*\([^)]*\))?\s*:\s*$/i) || antes.match(/variable\s+([a-záéíóúñ]+)[^.:\n]*$/i) || antes.match(/(?:para (?:la|el|los|las)|de (?:la|los|las)|del|entrada|salida)\s+([a-záéíóúñ]+)[^.:\n]*$/i); G.push({ nombre: h ? nombreDe(h[1]) : '', et: [], i: m.index }); }
       const w = e.split(/\s+/); if (w.length > 1 && !/^(?:muy|algo|poco|m[aá]s|bastante|casi)$/i.test(w[0])) e = w[w.length - 1]; G[G.length - 1].et.push({ n: e.toLowerCase() === e || e.length < 3 ? e : e.toLowerCase(), t: q }); fin = m.index + m[0].length;
     }
@@ -159,7 +163,12 @@
     const k = escapa(clave(v)), O = otras.map(o => escapa(clave(o))).filter(Boolean).join('|') || '\\u0001'; if (!k) return null;
     for (const re of [`\\b${k}\\s*=\\s*(${NUM})`, `(${NUM})\\s*(?:%|°?\\s?[a-z]+)?\\s*(?:de (?:porcentaje de |la |el |los )?)${k}\\b`, `(${NUM}) ${k}\\b`, `\\b${k}\\b(?:(?!${O})[^.;?\\d¿=(]){0,42}?(${NUM})`]) { const m = new RegExp(re).exec(t); if (m) { const i = m.index + m[0].indexOf(m[1]); return { x: m[1], i }; } } return null;
   };
-  const renglones = (v, x) => [`${v.nombre}${x === undefined ? '' : ` = ${x}`}`, ...v.et.map(e => `${e.n} ${e.t ? e.t.map(z => N(z, 6)).join(' ') : e.p !== undefined ? N(e.p) : ''}`)].join('\n');
+  // «μ(poca) = 0,3», «μ_media = 0,8», «μ(P) = 0,5»: los grados ya vienen dados
+  const GR = '(?:μ|\\bmu\\b|\\bmu(?=_)|grado (?:de pertenencia )?(?:de|en|a))\\s*_?\\s*[({«"“]*\\s*([a-záéíóúñ ]{1,24}?)\\s*[)}»"”]*(?:\\(\\s*x\\s*\\))?\\s*(?:=|:|es)\\s*(' + NUM + ')';
+  const gradosDe = (V, s) => { const D = [], re = new RegExp(GR, 'gi'); let m; while ((m = re.exec(s))) D.push([plano(m[1]).trim(), num(m[2])]); if (!D.length) return 0; let k = 0; for (const v of V) { const g = v.et.map(e => { const d = D.find(([w]) => busca(w, [e], 1)) || D.find(([w]) => w.length < 3 && plano(e.n).startsWith(w) && v.et.filter(q => plano(q.n).startsWith(w)).length === 1); return d ? d[1] : null; }); if (g.some(z => z !== null && z >= 0 && z <= 1)) { v.et.forEach((e, i) => { e.g = g[i]; }); v.dado = 1; k++; } } return k; };
+  // «baja 10, media 50 y alta 90», «10 si es baja», «Bajo: NS = 20/1»: cada salida es un solo número
+  const puntosDe = (S, s) => { const t = plano(s).replace(new RegExp(GR, 'gi'), m => m.replace(/[^\n]/g, ' ')), P = S.et.map(e => { const f = '(?:' + formas(plano(e.n)).join('|') + ')', a = new RegExp(`(?:^|[^a-z])${f}(?:(?![a-z\\d])[^\\d.;\\n]{0,13}?[^a-z\\d.;\\n])?(${NUM})(?:\\s*/\\s*1(?!\\d))?(?!\\s*[;,]?\\s*-?\\d|[a-z])`).exec(t), b = new RegExp(`(${NUM})\\s*(?:,\\s*)?(?:si|cuando|para|en)\\s+(?:(?:es|sale|la|el|una?|salida)\\s+)*${f}(?![a-z])`).exec(t), m = b && (!a || b.index < a.index) ? b : a; return m ? num(m[1]) : null; }); return P.length && P.every(p => p !== null) ? P : null; };
+  const renglones = (v, x) => [`${v.nombre}${x === undefined || v.dado ? '' : ` = ${x}`}`, ...v.et.map(e => `${e.n} ${v.dado ? (e.g === null ? '' : N(e.g, 6)) : e.t ? e.t.map(z => N(z, 6)).join(' ') : e.p !== undefined ? N(e.p) : ''}`)].join('\n');
   const FALTA = 'los cuatro números de cada trapecio, que están en la figura';
   // «de la variable velocidad: baja, media y alta», «los conjuntos difusos joven, adulto y muy viejo»
   const enumera = s => {
@@ -168,24 +177,24 @@
   };
   const leeSistema = (todo, propio) => {
     const R = sacaReglas(todo), G = sacaTrapecios(todo), usa = (v, et) => { const g = G.find(g => g.nombre && clave(g) === clave(v)) || G.find(g => !g.usado && v.et.every(e => g.et.some(q => busca(plano(e.n), [q], 1)))); if (g) { g.usado = 1; v.et = g.et; if (!v.nombre) v.nombre = g.nombre; } }; let V, S = null;
-    if (R) { V = R.V.slice(0, 2); S = R.S; [...V, S].forEach(usa); } else V = G.slice(0, 2);
+    if (R) { V = R.V.slice(0, 2); S = R.S; if (!gradosDe(V, propio)) gradosDe(V, todo); [...V.filter(v => !v.dado), S].forEach(usa); } else V = G.slice(0, 2);
     if (!V.length) { // solo la figura: la variable y las etiquetas que nombra el enunciado
       const m = todo.match(/variable\s+([a-záéíóúñ]+)/i), E = []; for (const q of todo.matchAll ? todo.matchAll(/[«"“]([^«»"“”]{1,30})[»"”]/g) : []) for (const e of q[1].split(/\s+(?:y|o|e)\s+/)) E.push(e.replace(/^no\s+/i, '').trim()); const f = todo.match(/\(([A-Z])((?:, [A-Z])*) y ([A-Z])\)/); const lista = enumera(todo), letras = f ? [f[1], ...f[2].split(', ').filter(Boolean), f[3]] : []; if (letras.length !== lista.length) E.push(...letras); if (!m) { const u = plano(todo), W = []; for (const q of u.matchAll ? u.matchAll(new RegExp(`(${NUM})\\s*(?:%|°?\\s?[a-z]+)?\\s*de (?:porcentaje de |la |el |los )?([a-z]{3,})`, 'g')) : []) if (!VACIA.test(q[2])) W.push({ nombre: q[2], et: [], x: q[1] }); if (!W.length) return { V: [{ nombre: 'entrada 1', et: [] }], S: null, X: [], r: '', pa: '', x0: '' }; return { V: W.slice(0, 2), S: null, X: W.slice(0, 2).map(z => z.x), r: '', pa: (plano(todo).match(/paso (?:de )?(\d+(?:[.,]\d+)?)/) || [])[1] || '', x0: '' }; }
       V = [{ nombre: m[1], et: [] }]; [...lista, ...E].forEach(e => { if (!/\d/.test(e)) sumaEt(V[0], e); });
     }
     // los valores: se tapan los trapecios para no confundirse con sus números
-    let t = plano(todo).replace(/[⟨<(\[{][^⟩>)\]}]*\d[^⟩>)\]}]*[⟩>)\]}]/g, m => ' '.repeat(m.length)).replace(/\bpaso (?:de )?\d+(?:[.,]\d+)?/g, m => '#'.repeat(m.length)); const pr = plano(propio), X = V.map((v, i) => valorDe(v, pr.length < t.length ? pr : t, V.filter((_, j) => j !== i)) || valorDe(v, t, V.filter((_, j) => j !== i)));
+    let t = plano(todo).replace(/[⟨<(\[{][^⟩>)\]}]*\d[^⟩>)\]}]*[⟩>)\]}]/g, m => ' '.repeat(m.length)).replace(/\bpaso (?:de )?\d+(?:[.,]\d+)?|\b(?:del?|entre|desde) (?:el )?\d+(?:[.,]\d+)? (?:al?|y|hasta) (?:el )?\d+(?:[.,]\d+)?/g, m => '#'.repeat(m.length)); const pr = plano(propio), X = V.map((v, i) => valorDe(v, pr.length < t.length ? pr : t, V.filter((_, j) => j !== i)) || valorDe(v, t, V.filter((_, j) => j !== i)));
     const pendientes = V.map((_, i) => i).filter(i => !X[i]); if (pendientes.length === 1 && V.length === 1 && !R && !G.length) { const z = (pr.match(new RegExp(`(?:^|[^\\w.,])${NUM}(?![\\w]*\\))`, 'g')) || []).map(w => w.replace(/^[^\d-]+/, '')); if (z.length === 1) X[0] = { x: z[0] }; } else if (pendientes.length && (R || G.length)) { const us = X.filter(Boolean).map(x => x.x), libres = t.split(/[^\w.,-]+/).map(z => z.replace(/[.,]+$/, '')).filter(z => new RegExp(`^${NUM}$`).test(z) && !us.includes(z)); if (libres.length === pendientes.length) pendientes.forEach((i, j) => { X[i] = { x: libres[j] }; }); }
     const pa = plano(todo).match(/paso (?:de )?(\d+(?:[.,]\d+)?)/), x0 = plano(todo).match(/(?:inicio|empezando en|desde) (?:en |de )?(-?\d+(?:[.,]\d+)?)/);
-    if (S) { const P = S.et.map(e => plano(propio).match(new RegExp(`\\b${escapa(plano(e.n))}\\s*(?:=|:|en|vale|es)?\\s*(${NUM})`))); if (P.length && P.every(Boolean)) S.et = S.et.map((e, i) => ({ n: e.n, p: num(P[i][1]) })); if (!S.nombre) S.nombre = 'salida'; }
+    if (S) { const P = puntosDe(S, propio) || (S.et.every(e => !e.t) && puntosDe(S, todo)); if (P) S.et = S.et.map((e, i) => ({ n: e.n, p: P[i] })); if (!S.nombre) S.nombre = 'salida'; }
     return { V, S, X: X.map(x => x && x.x), r: R ? R.r : '', pa: pa ? pa[1] : '', x0: pa && x0 ? x0[1] : '' };
   };
   // lo que el lector pone en la calculadora. «completo» cuando piden el sistema entero y no solo grados
   const lee = (todo, propio, completo) => {
-    const q = leeSistema(todo, propio), sin = x => !x.et.length || x.et.some(e => !e.t && e.p === undefined), pideGrado = completo || /grado|pertenec|μ/i.test(propio), falta = []; if (!completo) { q.V = q.V.slice(0, 1); q.S = null; q.r = ''; if (!pideGrado && /soporte|n[uú]cleo/i.test(propio)) q.X = []; }
+    const q = leeSistema(todo, propio), sin = x => !x.et.length || (!x.dado && x.et.some(e => !e.t && e.p === undefined)), pideGrado = completo || /grado|pertenec|μ/i.test(propio), falta = []; if (!completo) { q.V = q.V.slice(0, 1); q.S = null; q.r = ''; if (!pideGrado && /soporte|n[uú]cleo/i.test(propio)) q.X = []; }
     const v = { e1: q.V[0].et.length || q.X[0] ? renglones(q.V[0], q.X[0] || undefined) : '', e2: q.V[1] ? renglones(q.V[1], q.X[1] || undefined) : '', s: q.S ? renglones(q.S) : '', r: q.r, pa: q.pa || '10', x0: q.x0 };
-    if ([...q.V, ...(q.S ? [q.S] : [])].some(sin)) falta.push(FALTA); if (completo && !q.r) falta.push('las reglas'); if (completo && !q.S && !q.V.some(sin)) falta.push('los números de la salida'); if (pideGrado) q.V.forEach((x, i) => { if (!q.X[i]) falta.push(`el valor de ${x.nombre}`); });
-    const dos = q.V.length > 1, tab = q.r && !/^si\b/i.test(q.r), nr = q.r ? q.r.split('\n').length - (tab ? 1 : 0) : 0, leido = [...q.V.map((x, i) => [x.nombre, q.X[i] || '']).filter(l => l[1]), ...q.V.filter(x => x.et.length).map(x => [dos ? 'etiquetas de ' + x.nombre : 'etiquetas', x.et.map(e => e.n).join(', ')]), ...(q.S ? [['salida', q.S.et.map(e => e.n + (e.p !== undefined ? ' ' + N(e.p) : '')).join(', ')]] : []), ...(nr ? [['reglas', tab ? `tabla de ${nr} por ${q.V[1].et.length}` : String(nr)]] : [])];
+    if ([...q.V, ...(q.S ? [q.S] : [])].some(sin)) falta.push(FALTA); if (completo && !q.r) falta.push('las reglas'); if (completo && !q.S && !q.V.some(sin)) falta.push('los números de la salida'); if (pideGrado) q.V.forEach((x, i) => { if (x.dado) x.et.forEach(e => { if (e.g === null) falta.push(`el grado de «${e.n}»`); }); else if (!q.X[i]) falta.push(`el valor de ${x.nombre}`); });
+    const dos = q.V.length > 1, tab = q.r && !/^si\b/i.test(q.r), nr = q.r ? q.r.split('\n').length - (tab ? 1 : 0) : 0, leido = [...q.V.map((x, i) => [x.nombre, x.dado ? '' : q.X[i] || '']).filter(l => l[1]), ...q.V.filter(x => x.et.length).map(x => x.dado ? ['grados de ' + x.nombre, x.et.filter(e => e.g !== null).map(e => `${e.n} ${N(e.g)}`).join('; ')] : [dos ? 'etiquetas de ' + x.nombre : 'etiquetas', x.et.map(e => e.n).join(', ')]), ...(q.S ? [['salida', q.S.et.map(e => e.n + (e.p !== undefined ? ' ' + N(e.p) : '')).join(', ')]] : []), ...(nr ? [['reglas', tab ? `tabla de ${nr} por ${q.V[1].et.length}` : String(nr)]] : [])];
     return { calc: 'sistema', v, leido, ...(falta.length ? { falta } : {}) };
   };
   // «¿con qué valores el grado de «media» es 0,6?», «μ(F)=0,3, μ(T)=0,9 y μ(C)=0»
@@ -203,5 +212,13 @@
     const q = leeSistema(todo, propio); if (q.V.some(x => !x.et.length || x.et.some(e => !e.t)) || q.V.some((_, i) => !q.X[i])) return null; const V = q.V.map((x, i) => variable(renglones(x, q.X[i]), x.nombre)), F = []; for (const m of propio.matchAll ? propio.matchAll(/[«"“]([^«»"“”]{2,60})[»"”]/g) : []) F.push(m[1]); if (!F.length) return null; grados(V); const pasos = V.map(fuzz), fin = [];
     for (const f of F) { const a = condicion(f, V); if (!a) return null; fija(a); pasos.push(P(`«${f}»: ${a.op === 'y' ? 'el menor' : a.op === 'o' ? 'el mayor' : a.op === 'no' ? '1 menos el grado' : 'el grado tal cual'}. ${dice(a)}.`)); fin.push(`El grado de «${f}» es ${N(grado(a))}.`); } return { sol: { pasos, fin: fin.join(' ') }, leido: lee(todo, propio).leido };
   };
-  RA.difuso = { variable, reglas, numeros, busca, plano, mu, lee, frase, inversa };
+  // «¿cambia el resultado si se elimina la regla R3?»: se hace la cuenta con ella y sin ella
+  const sinRegla = (todo, propio, previos) => {
+    const m = plano(propio).match(/(?:elimin|quit|suprim|borr|omit|sac|retir|descart|\bsin\b|no (?:se )?(?:us|aplic|consider|tien))\w*(?: (?:en cuenta|se|la|el|a|esta|dicha))* ?(?:regla)?(?: (?:numero|no\.?|n°))? ?r?_?\{?(\d)\b/); if (!m) return null; const q = [...(/\d/.test(propio.replace(m[0], ' ').replace(/[a-z]\d/gi, ' ')) ? [propio] : []), ...(previos || []), propio].map(z => lee(todo, z, 1)).reduce((a, b) => a && !a.falta ? a : b); if (q.falta) return q;
+    const L = q.v.r.split('\n'), k = +m[1]; if (/^si\b/i.test(L[0]) === false || k < 1 || k > L.length || L.length < 2) return null; const con = RA.calculaCon('sistema', q.v), prueba = r => { try { return RA.calculaCon('sistema', { ...q.v, r }); } catch (e) { return null; } }, sola = prueba(L[k - 1]), sin = prueba(L.filter((_, i) => i !== k - 1).join('\n'));
+    const G = o => Object.keys(con.G).map(z => `${z} ${N((o && o.G[z]) || 0)}`).join(', '), sal = sola ? Object.keys(sola.G)[0] : '', g = sola ? sola.G[sal] : 0, queda = sal && sin ? sin.G[sal] || 0 : 0, igual = sin && (!sola || queda >= g), x = z => N(z.x, 2), uni = con.x === undefined ? '' : `: ${x(con)}`;
+    const pasos = [P(`Con todas las reglas las salidas quedan así: ${G(con)}.${uni ? ` El resultado es ${x(con)}.` : ''}`), P(!sola ? `La regla ${k} da 0 con estos datos: no aporta nada.` : `La regla ${k} llega a «${sal}» con ${N(g)}. ${igual ? `Otra regla ya le da ${N(queda)} a «${sal}», y de las dos se toma la mayor.` : queda ? `Sin ella, a «${sal}» solo le queda ${N(queda)}.` : `Ninguna otra regla llega a «${sal}», así que sin ella se queda en 0.`}`), ...(sin ? [P(`Sin la regla ${k}: ${G(sin)}.${uni ? ` El resultado es ${x(sin)}.` : ''}`)] : [])];
+    return { sol: { pasos, fin: !sin ? 'Sí cambia: sin esa regla no se cumple ninguna otra y no hay resultado.' : igual ? `No cambia${uni ? `: sigue en ${x(con)}` : ''}. ${sola ? `«${RA.mayus(sal)}» ya vale ${N(queda)} sin la regla ${k}.` : `La regla ${k} da 0.`}` : `Sí cambia${uni ? `: pasa de ${x(con)} a ${x(sin)}` : ''}.` }, leido: [...q.leido, ['se quita', 'regla ' + k]], calc: q.calc, v: q.v };
+  };
+  RA.difuso = { sinRegla, variable, reglas, numeros, busca, plano, mu, lee, frase, inversa };
 }
